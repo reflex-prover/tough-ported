@@ -1,0 +1,41 @@
+tree 78dac2fd0bca59a1fb4751d77253459dbe23d139
+tough @ a2728e8596b9498acbd8cfe0ad7bceefc717eccf
+    Finished `dev` profile [optimized] target(s) in 0.59s
+     Running `SCRATCH/tough/target-rec/debug/recovery`
+ok     R1 no newer root
+ok     R2 a newer root refused
+ok     R3 too many roots
+ok     R4 expired metadata
+ok     R5 rotated keys
+ok     R6 the shipped root
+ok     R7 the timestamp
+ok     R8 the snapshot
+ok     R9 the targets files
+ok     R10 a target outside its role
+ok     R11 the datastore
+ok     R12 the clock
+ok     R13 reading a target
+ok     R14 a name that leaves the base
+ok     R15 saving a target
+ok     R16 caching
+ok     R17 names
+ok     F1 cached roots are verified
+ok     F2 a role missing from the snapshot
+ok     F3 the last moment
+ok     F4 an old timestamp after a rotation
+ok     F4 revoked keys
+ok     F4 a revoked targets key
+ok     F4 old files without a key
+ok     F5 a role delegated twice
+ok     F6 a reserved name
+ok     F7 a torn file
+ok     F8 an expired role
+ok     F9 a wildcard over a slash
+ok     F10 a target in a directory
+ok     K1 a timestamp of the same version
+ok     K2 any specification version
+ok     K3 the limit on root updates
+ok     K4 one bad role
+the cache holds a root file that nobody verified
+F1: shown on 98d8eb8b2ce63515d9b4981c938ef6453c5b5771 (0.24.0)
+exit=0 wall=73s

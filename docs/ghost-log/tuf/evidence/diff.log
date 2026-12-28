@@ -1,0 +1,254 @@
+tree 78dac2fd0bca59a1fb4751d77253459dbe23d139
+tough @ a2728e8596b9498acbd8cfe0ad7bceefc717eccf
+warning: the right-hand side is already wrapped with `Ghost`, you likely don't need a `ghost` variable
+   --> cases/tough-ported/src/ports/tuf/repository.rs:450:9
+    |
+450 |         let ghost info = stream.info;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: to suppress this warning, use `#[verifier::allow(non_exec_ghost_tracked_wrappers)]` on the surrounding function, datatype, or module or `#![verifier::allow(non_exec_ghost_tracked_wrappers)]` in the module or crate
+    = help: consider `@` on the right-hand side, or removing `ghost` on the left-hand side
+    = note: this warning originates in the macro `verus` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+note: automatically chose triggers for this expression:
+    --> cases/tough-ported/src/ports/tuf/contracts.rs:1506:13
+     |
+1506 | ...   assert forall|x: int| 0 <= x < trace[i].acts.len() implies trace[i].acts[x] == b[x] by { assert(a[x] == trace[i].acts[x]); }
+     |       ^^^^^^
+
+note:   trigger 1 of 1:
+    --> cases/tough-ported/src/ports/tuf/contracts.rs:1506:92
+     |
+1506 | ...   assert forall|x: int| 0 <= x < trace[i].acts.len() implies trace[i].acts[x] == b[x] by { assert(a[x] == trace[i].acts[x]); }
+     |                                                                                      ^^^^
+
+note: Verus printed one or more automatically chosen quantifier triggers
+      because it had low confidence in the chosen triggers.
+      To suppress these messages, do one of the following:
+        (1) manually annotate a single desired trigger using `#[trigger]`
+            (example: `forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)`),
+        (2) manually annotate multiple desired triggers using `#![trigger ...]`
+            (example: `forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)`),
+        (3) accept the automatically chosen trigger using `#![auto]`
+            (example: `forall|i: int, j: int| #![auto] f(i) && g(i) && h(j)`)
+        (4) use the `--triggers-mode silent` command-line option to suppress all printing of triggers.
+      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
+      the theorem prover instantiates a quantifier whenever some expression matches the
+      pattern specified by one of the quantifier's triggers.)
+    --> cases/tough-ported/src/ports/tuf/contracts.rs:1506:13
+     |
+1506 | ...   assert forall|x: int| 0 <= x < trace[i].acts.len() implies trace[i].acts[x] == b[x] by { assert(a[x] == trace[i].acts[x]); }
+     |       ^^^^^^
+
+verification results:: 874 verified, 0 errors
+warning: 1 warning emitted
+
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling unicode-ident v1.0.24
+   Compiling libc v0.2.186
+   Compiling stable_deref_trait v1.2.1
+   Compiling find-msvc-tools v0.1.9
+   Compiling shlex v2.0.1
+   Compiling memchr v2.8.3
+   Compiling fs_extra v1.3.0
+   Compiling dunce v1.0.5
+   Compiling serde_core v1.0.228
+   Compiling litemap v0.8.2
+   Compiling writeable v0.6.3
+   Compiling futures-core v0.3.32
+   Compiling utf8_iter v1.0.4
+   Compiling icu_properties_data v2.2.0
+   Compiling icu_normalizer_data v2.2.0
+   Compiling futures-sink v0.3.32
+   Compiling pin-project-lite v0.2.17
+   Compiling aws-lc-rs v1.17.0
+   Compiling smallvec v1.15.2
+   Compiling serde v1.0.228
+   Compiling zmij v1.0.21
+   Compiling zeroize v1.9.0
+   Compiling futures-channel v0.3.32
+   Compiling getrandom v0.3.4
+   Compiling untrusted v0.7.1
+   Compiling serde_json v1.0.150
+   Compiling tinyvec_macros v0.1.1
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.32
+   Compiling rustix v1.1.4
+   Compiling syn v2.0.118
+   Compiling futures-task v0.3.32
+   Compiling tinyvec v1.11.0
+   Compiling rustls-pki-types v1.15.0
+   Compiling aho-corasick v1.1.4
+   Compiling bitflags v2.13.0
+   Compiling jobserver v0.1.35
+   Compiling cc v1.2.66
+   Compiling rustls v0.23.41
+   Compiling regex-syntax v0.8.11
+   Compiling cfg-if v1.0.4
+   Compiling untrusted v0.9.0
+   Compiling once_cell v1.21.4
+   Compiling percent-encoding v2.3.2
+   Compiling bytes v1.12.1
+   Compiling log v0.4.33
+   Compiling itoa v1.0.18
+   Compiling heck v0.5.0
+   Compiling cmake v0.1.58
+   Compiling linux-raw-sys v0.12.1
+   Compiling form_urlencoded v1.2.2
+   Compiling aws-lc-sys v0.41.0
+   Compiling regex-automata v0.4.14
+   Compiling unicode-normalization v0.1.25
+   Compiling bstr v1.12.3
+   Compiling synstructure v0.13.2
+   Compiling same-file v1.0.6
+   Compiling fastrand v2.4.1
+   Compiling base64 v0.22.1
+   Compiling subtle v2.6.1
+   Compiling tempfile v3.27.0
+   Compiling pem v3.0.6
+   Compiling zerofrom-derive v0.1.7
+   Compiling yoke-derive v0.8.2
+   Compiling zerovec-derive v0.11.3
+   Compiling displaydoc v0.2.6
+   Compiling zerofrom v0.1.8
+   Compiling futures-macro v0.3.32
+   Compiling serde_derive v1.0.228
+   Compiling pin-project-internal v1.1.13
+   Compiling yoke v0.8.3
+   Compiling zerovec v0.11.6
+   Compiling zerotrie v0.2.4
+   Compiling futures-util v0.3.32
+   Compiling tokio-macros v2.7.0
+   Compiling tinystr v0.8.3
+   Compiling potential_utf v0.1.5
+   Compiling icu_locale_core v2.2.0
+   Compiling icu_collections v2.2.0
+   Compiling pin-project v1.1.13
+   Compiling snafu-derive v0.8.9
+   Compiling tokio v1.52.3
+   Compiling async-trait v0.1.89
+   Compiling icu_provider v2.2.0
+   Compiling icu_normalizer v2.2.0
+   Compiling icu_properties v2.2.0
+   Compiling olpc-cjson v0.1.4 (WORK/tough/reflex/cases/tough-ported/third_party/tuf/olpc-cjson)
+   Compiling futures-executor v0.3.32
+   Compiling futures v0.3.32
+   Compiling serde_plain v1.0.2
+   Compiling snafu v0.8.9
+   Compiling async-recursion v1.1.1
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling walkdir v2.5.0
+   Compiling globset v0.4.18
+   Compiling jiff v0.2.31
+   Compiling url v2.5.8
+   Compiling dyn-clone v1.0.20
+   Compiling typed-path v0.9.3
+   Compiling hex v0.4.3
+   Compiling tokio-util v0.7.18
+   Compiling rustls-webpki v0.103.13
+   Compiling tough v0.24.1 (WORK/tough/reflex/cases/tough-ported/third_party/tuf/tough)
+   Compiling tuf-reflex-diff v0.1.0 (WORK/tough/reflex/cases/tough-ported/scripts/tuf)
+    Finished `dev` profile [optimized] target(s) in 1m 19s
+target names: 100000 alike
+3000 histories, 38894 calls alike or excused by a fix
+      156 Cache: CacheTargetMissing
+      623 Cache: Cached
+      116 Cache: ExpiredMetadata
+       44 Cache: HashMismatch
+       22 Cache: InvalidTargetName
+        7 Cache: MaxSizeExceeded
+      128 Cache: NotLoaded
+        1 Cache: ParseMetadata
+      133 Cache: SaveTargetNotFound
+       34 Cache: SaveTargetUnsafePath
+       30 Cache: SystemTimeSteppedBackward
+       42 Cache: Transport(FileNotFound)
+        4 Cache: UnsafeTargetNameDotDot
+        8 Cache: UnsafeTargetNameEmpty
+        4 Cache: UnsafeTargetNameSlash
+     1121 CacheMetadata: Cached
+        5 CacheMetadata: MaxSizeExceeded
+      114 CacheMetadata: NotLoaded
+        2 CacheMetadata: Transport(FileNotFound)
+      603 Load: DatastoreOpen
+       49 Load: DatastoreRemove
+     1263 Load: ExpiredMetadata
+      145 Load: HashMismatch
+     1041 Load: InvalidPath
+      261 Load: MaxSizeExceeded
+      633 Load: MaxUpdatesExceeded
+       53 Load: MissingSnapshotMeta
+      539 Load: OlderMetadata
+      281 Load: OlderSnapshotInTimestamp
+      448 Load: ParseMetadata
+      463 Load: ParseTrustedMetadata
+      125 Load: ReservedRoleName
+      380 Load: SnapshotRoleMissing
+      332 Load: SnapshotRoleRollback
+       38 Load: SnapshotTargetsMetaMissing
+     1575 Load: SystemTimeSteppedBackward
+      170 Load: TimestampMetaLength
+      511 Load: Transport(FileNotFound)
+      529 Load: Transport(Other)
+     1407 Load: VerifyMetadata
+       74 Load: VerifyTrustedMetadata
+      157 Load: VersionMismatch
+     6995 Load: ok
+      104 Next: Complete
+        6 Next: HashMismatch
+     1535 Next: NoStream
+      752 Next: Part
+     1296 Open: Absent
+      298 Open: ExpiredMetadata
+       17 Open: InvalidTargetName
+      270 Open: NotLoaded
+      548 Open: Opened
+       81 Open: SystemTimeSteppedBackward
+       50 Open: Transport(FileNotFound)
+       13 Open: UnsafeTargetNameDotDot
+       51 Open: UnsafeTargetNameEmpty
+       24 Open: UnsafeTargetNameSlash
+     3786 Read: Absent
+     1562 Read: Data
+      861 Read: ExpiredMetadata
+       95 Read: HashMismatch
+       39 Read: InvalidTargetName
+        8 Read: MaxSizeExceeded
+      819 Read: NotLoaded
+      267 Read: SystemTimeSteppedBackward
+      119 Read: Transport(FileNotFound)
+        1 Read: Transport(Other)
+       51 Read: UnsafeTargetNameDotDot
+      165 Read: UnsafeTargetNameEmpty
+       44 Read: UnsafeTargetNameSlash
+     1398 Restart: Ready
+      519 Save: Absent
+      663 Save: CacheTargetMissing
+      157 Save: ExpiredMetadata
+       26 Save: HashMismatch
+        6 Save: InvalidTargetName
+        4 Save: MaxSizeExceeded
+      461 Save: NotLoaded
+      682 Save: SaveTargetOutdir
+      694 Save: SaveTargetOutdirCanonicalize
+       89 Save: SaveTargetUnsafePath
+      441 Save: Saved
+       57 Save: SystemTimeSteppedBackward
+       31 Save: Transport(FileNotFound)
+        2 Save: Transport(Other)
+       22 Save: UnsafeTargetNameDotDot
+       92 Save: UnsafeTargetNameEmpty
+       22 Save: UnsafeTargetNameSlash
+loads that reach a fix, and histories that end in its difference:
+  F10: 798, 49
+  F2: 80, 7
+  F3: 744, 290
+  F4: 3343, 132
+  F5: 787, 13
+  F6: 245, 113
+  F8: 972, 36
+  F9: 489, 91
+loads refused for a wrong key ID: {"Alias in a root": 76, "Alias in delegations": 16, "Doubled in a root": 36, "Doubled in delegations": 18, "KeyId in a root": 64, "KeyId in delegations": 6}
+exit=0 wall=201s

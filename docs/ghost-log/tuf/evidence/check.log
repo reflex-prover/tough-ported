@@ -1,0 +1,80 @@
+tree 78dac2fd0bca59a1fb4751d77253459dbe23d139
+Verus
+  Version: 0.2026.12.27.fb52791
+  Profile: release
+  Platform: linux_x86_64
+  Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+
+reflex d57cdb51f5187ec15bcbfdf9ce2745ca0bff82fa
+case 78dac2fd0bca59a1fb4751d77253459dbe23d139
+source_lint: 27 files, all code in `verus!`, no attribute or macro that is not listed
+host_lint: 5 types, 17 spec functions and 45 functions, none with a body, the same in both traits
+interface_lint: 115 functions can be called: contracts.rs has 27 and states 32, 56 are the port's own; 42 traits and implementations
+warning: the right-hand side is already wrapped with `Ghost`, you likely don't need a `ghost` variable
+   --> cases/tough-ported/src/ports/tuf/repository.rs:450:9
+    |
+450 |         let ghost info = stream.info;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: to suppress this warning, use `#[verifier::allow(non_exec_ghost_tracked_wrappers)]` on the surrounding function, datatype, or module or `#![verifier::allow(non_exec_ghost_tracked_wrappers)]` in the module or crate
+    = help: consider `@` on the right-hand side, or removing `ghost` on the left-hand side
+    = note: this warning originates in the macro `verus` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+note: automatically chose triggers for this expression:
+    --> cases/tough-ported/src/ports/tuf/contracts.rs:1506:13
+     |
+1506 | ...   assert forall|x: int| 0 <= x < trace[i].acts.len() implies trace[i].acts[x] == b[x] by { assert(a[x] == trace[i].acts[x]); }
+     |       ^^^^^^
+
+note:   trigger 1 of 1:
+    --> cases/tough-ported/src/ports/tuf/contracts.rs:1506:92
+     |
+1506 | ...   assert forall|x: int| 0 <= x < trace[i].acts.len() implies trace[i].acts[x] == b[x] by { assert(a[x] == trace[i].acts[x]); }
+     |                                                                                      ^^^^
+
+note: Verus printed one or more automatically chosen quantifier triggers
+      because it had low confidence in the chosen triggers.
+      To suppress these messages, do one of the following:
+        (1) manually annotate a single desired trigger using `#[trigger]`
+            (example: `forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)`),
+        (2) manually annotate multiple desired triggers using `#![trigger ...]`
+            (example: `forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)`),
+        (3) accept the automatically chosen trigger using `#![auto]`
+            (example: `forall|i: int, j: int| #![auto] f(i) && g(i) && h(j)`)
+        (4) use the `--triggers-mode silent` command-line option to suppress all printing of triggers.
+      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
+      the theorem prover instantiates a quantifier whenever some expression matches the
+      pattern specified by one of the quantifier's triggers.)
+    --> cases/tough-ported/src/ports/tuf/contracts.rs:1506:13
+     |
+1506 | ...   assert forall|x: int| 0 <= x < trace[i].acts.len() implies trace[i].acts[x] == b[x] by { assert(a[x] == trace[i].acts[x]); }
+     |       ^^^^^^
+
+verification results:: 874 verified, 0 errors
+warning: 1 warning emitted
+
+2550 functions
+## tuf: 1 steps (vocabulary: inv `::client::impl&%\d+::inv$`, growth ['follows'], send ['sent_gains'], recv ['recvd_gains'])
+
+| step | inv | growth | send | recv | where |
+|---|---|---|---|---|---|
+| `step` | `inv` | `follows` | `sent_gains` | `recvd_gains` | `src/ports/tuf/client.rs:301` |
+
+I/O-like definitions the postconditions reach: recvd_gains, sent_gains, told
+
+step contracts: no new gap (0 listed)
+audit surface matches the index (538 items, 78 roots, 12 entry points, 62 host-trait methods)
+tuf: StateMatch format ok (6 fields: 4 code, 2 replay, 0 mixed)
+| `Client` field | Source | View reads | Tie | Clauses, when, relation |
+|---|---|---|---|---|
+| `root` | code | `file_says(self.io.host.disk(), root_json(), roots(self.io.env()))` | | |
+| `timestamp` | code | `file_says(self.io.host.disk(), timestamp_json(), self.io.env().timestamp_in)` | | |
+| `snapshot` | code | `file_says(self.io.host.disk(), snapshot_json(), self.io.env().snapshot_in)` | | |
+| `clock` | code | `file_says(self.io.host.disk(), time_json(), self.io.env().time_in)` | | |
+| `now` | replay | `self.io.s().now` | `state_match` | `now`: when: a reading of the clock is stored and nothing has relied on it; relation: it is the time that the datastore holds (`clock`). The port has it in a local variable of `load` or `in_time`. |
+| `cycle` | replay | `self.io.s().cycle` | `state_match` | `cycle`: when: a repository is loaded; relation: every file and document that the repository holds is the cycle's (`Repository::inv`), and every open stream is of a target that the cycle has opened, and answers a request of it (`TargetStream::of`). |
+trusted manifest ok: 0 trusted items in 0 lines, all listed with a reason
+trusted manifest ok: 0 trusted items in 0 lines, all listed with a reason
+ghost fields: 13 in 1 cases, every one with a kind
+io boundary: 2 record fields, 4 extensions, 2 fresh records, 0 calls of listed crossings, 0 raw hand-overs, 0 row-tagged readings over 1 case(s) (tuf); not yet on IoRec: none; no violation
+exit=0 wall=85s

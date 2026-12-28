@@ -42,8 +42,8 @@ It ensures `result`:
 
 ## Results
 
-The runs below used commit `7c59e26bc06928a233440edf0619d0035e048914` of this repository, mounted in reflex commit `685bdf248677cebf7b16bdfed29a225000fcfa5c`
-with Verus 0.2026.12.27.fb52791, the latest release on 2026-12-28. Earlier runs, with 0.2026.12.20.7c69201, gave the same counts.
+The runs below used commit `78dac2fd0bca59a1fb4751d77253459dbe23d139` of this repository, mounted in a reflex checkout that has this case's entries in the lint tables,
+with Verus 0.2026.12.27.fb52791, the latest release on 2026-12-28. Earlier runs of `check.sh` with 0.2026.12.20.7c69201 also gave 874 verified, 0 errors.
 The commits after it change documents and logs only.
 
 | Run | Result | Log |
