@@ -1,0 +1,3870 @@
+{
+ "a target is given to the caller in parts with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "io.at(None), io.follows(*old(io)), io.s() == old(io).s(), self.name == old(self).name, self.info == old(self).info,"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a whole target is given to the caller with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "io.at(None), io.follows(*old(io)), io.s() == old(io).s(),"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "match r { Ok(v) => delivered(*io, *old(io), self.name@, self.info@, v@), Err(e) => io.gave_up(*old(io), self.want(), e) },"
+   ]
+  ]
+ },
+ "an action is recorded without its guard": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "grant(self.journal.log.borrow_mut(), l);"
+   ]
+  ]
+ },
+ "one target is recorded twice": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "io.answer(Ghost(l), Ghost(Msg::Target(name, bytes)));"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "proof { assert(gave(io.log()) =~= gave(old(io).log()).push(Msg::Target(name, bytes))); }"
+   ]
+  ]
+ },
+ "the log says that an answer was given, and nothing crossed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "ensures self.at(None), self.did(*old(self), l), self.host == old(self).host,"
+   ]
+  ]
+ },
+ "a saved file is recorded with other bytes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "self.at(None), self.follows(*old(self)), self.s() == old(self).s(),"
+   ]
+  ]
+ },
+ "a saved file is recorded in another directory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "self.at(None), self.follows(*old(self)), self.s() == old(self).s(),"
+   ]
+  ]
+ },
+ "a file arrives and the record does not say so": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a download breaks off and the record does not say so": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a request fails and the record gives another reason": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "self.receive(Ghost(m));"
+   ],
+   [
+    "ports/tuf/coupling.rs",
+    "self.record(Ghost(Label::NoFile(w, false, trouble(k))));"
+   ]
+  ]
+ },
+ "a download is given up and the record does not say so": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "stream@ == old(stream)@, self.at(Some(Msg::Part(stream@))),"
+   ]
+  ]
+ },
+ "a refused file is given up with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a good file is refused, and the record says that it was bad": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "if timestamp.signed.version.get() > 1000 { return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Older), Error::OlderMetadata)); }"
+   ]
+  ]
+ },
+ "a write that failed half way is taken back though the file has changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "done || self.host.disk() != disk0 ==> acted(g0, self.journal.log@, l) && self.at(None), gave(self.log()) == gave(g0@),"
+   ]
+  ]
+ },
+ "a trusted file is written before the log says that it may be": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "let r = self.host.replace(file, bytes, Tracked(self.journal.log.borrow()));"
+   ]
+  ]
+ },
+ "the log says that a trusted file was written before it is": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "proof { self.close_or_undo(point, g0, disk0, l, r is Ok); follows_self(*old(self)); prefix_push(old(self).acts(), (l, old(self).s())); }"
+   ]
+  ]
+ },
+ "the update of the root ends before the root is stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "let r1 = io.remove_timestamp();"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let r2 = io.remove_snapshot();"
+   ]
+  ]
+ },
+ "a client begins past what its datastore holds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "r.at(None), r.host == host, r.log() == Seq::<Entry<P>>::empty(), r.s() == stored(host.env(), host.disk()),"
+   ]
+  ]
+ },
+ "assert(false) at the end of the top theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/exec_bridge.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of the theorem on runs": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/exec_bridge.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of the theorem on composed logs": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/exec_bridge.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) at the end of the claim, its clauses closed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) at the end of a run": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/client.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) after a load": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) after a target is looked up": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) after a target is reported as not there": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) after a target is read in parts": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "if r.is_none() { deliver(io, Ghost(self.name@), Ghost(self.info@), Ghost(self.stream.stream@)); proof { assert(false); } }"
+   ]
+  ]
+ },
+ "assert(false) after a target is read whole": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) after a target is saved": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) after everything is cached": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "proof { if done is Ok { assert(false); } }"
+   ]
+  ]
+ },
+ "assert(false) after the metadata is cached": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "assert(false) after the root files are cached": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "assert(false) after a name is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/target_name.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "the composition without the theorem on runs": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/exec_bridge.rs",
+    "sched_ok::<P>(cfg, gx::finals(runs), s), causal::<P>(cfg, gx::finals(runs), s),"
+   ]
+  ]
+ },
+ "the composition without the theorem on composed logs": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/exec_bridge.rs",
+    "assert(ds_props::<P>(cfg, logs, s, s.len() as int, w));"
+   ]
+  ]
+ },
+ "the top theorem without the safety theorem": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/exec_bridge.rs",
+    "ensures result(host, ops@, r.0, r.1@, r.2@, r.3@),"
+   ]
+  ]
+ },
+ "a new root need not be signed by the root before it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewRoot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(Some((new_root, version, data))) ==> {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(Reason::Older), Error::OlderMetadata));"
+   ]
+  ]
+ },
+ "a new root need not be signed by itself": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewRoot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(Some((new_root, version, data))) ==> {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(Reason::Older), Error::OlderMetadata));"
+   ]
+  ]
+ },
+ "a new root may skip a version": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewRoot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(Some((new_root, version, data))) ==> {"
+   ]
+  ]
+ },
+ "the shipped root is not checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok((root, trusted, timestamp_keys, snapshot_keys)) ==> {"
+   ]
+  ]
+ },
+ "one key may sign twice": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/verify.rs",
+    "assert forall|j: int| 0 <= j < i implies (#[trigger] all[j]).keyid != s.keyid by { assert(seen[j] == all[j].keyid); assert(seen.contains(seen[j])); }"
+   ]
+  ]
+ },
+ "the new root is not stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.s().cycle->Some_0.chain.len() == 1 || io.s().root == Some(root@),"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "proof { went_twice(io1, io2, *io, Part::Load); cycled(io.env(), a0, io1, *io, plan, root_bytes@); }"
+   ]
+  ]
+ },
+ "the first root of the cycle is not stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "let r1 = io.remove_timestamp();"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let r2 = io.remove_snapshot();"
+   ]
+  ]
+ },
+ "an older timestamp is accepted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "r is Ok ==> io.same(*old(io)) && io.at(Some(Msg::Data(data)))"
+   ]
+  ]
+ },
+ "a timestamp may list an older snapshot": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "r is Ok ==> io.same(*old(io)) && io.at(Some(Msg::Data(data)))"
+   ]
+  ]
+ },
+ "an older snapshot is accepted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "ensures r is Ok <==> old_snapshot@.signed.meta.contains_key(targets_json()) && old_snapshot@.signed.version <= snapshot@.signed.version"
+   ]
+  ]
+ },
+ "a role's version may go back in the snapshot": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "forall|j: int| 0 <= j < i ==> n.meta.contains_key((#[trigger] old_snapshot.signed.meta.at(j)).0@)"
+   ]
+  ]
+ },
+ "a role may leave the snapshot": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "forall|j: int| 0 <= j < i ==> n.meta.contains_key((#[trigger] old_snapshot.signed.meta.at(j)).0@)"
+   ]
+  ]
+ },
+ "the rollback check is left out when the old file cannot be read": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "proof { assert(as_doc(old_timestamp) == io.s().timestamp && (io.s().timestamp matches Some(d) ==> !repeats(d.sigs))) by { at_disk(*io, Some(Msg::Data(data))); } }"
+   ]
+  ]
+ },
+ "the old files are deleted though no key was rotated": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "let r1 = io.remove_timestamp();"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let r2 = io.remove_snapshot();"
+   ]
+  ]
+ },
+ "the old files stay after a rotation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::RootDone));"
+   ]
+  ]
+ },
+ "a rotation of the snapshot's keys is not seen": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::RootDone));"
+   ]
+  ]
+ },
+ "the timestamp is not stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok((timestamp, data)) ==> only_snapshot(timestamp@.signed) && io.s() == (Client {"
+   ]
+  ]
+ },
+ "the snapshot is not stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok((snapshot, data)) ==> snapshot@.signed.meta.contains_key(targets_json()) && io.s() == (Client {"
+   ]
+  ]
+ },
+ "the clock may go back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/datastore.rs",
+    "match self.store(file, bytes, Ghost(l)) {"
+   ]
+  ]
+ },
+ "the clock is read and the record does not say so": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "self.at(Some(Msg::Now(r as int))), self.idle(*old(self)), self.host.disk() == old(self).host.disk(),"
+   ]
+  ]
+ },
+ "the port makes up the time": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "self.receive(Ghost(Msg::Now(r as int)));"
+   ]
+  ]
+ },
+ "a good reading of the clock is refused, and the record says that it was early": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/datastore.rs",
+    "self.record(Ghost(Label::Unused(t, None)));"
+   ]
+  ]
+ },
+ "a reading that could not be stored is forgotten": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/datastore.rs",
+    "r matches Err(e) ==> self.blames(*old(self), e) && !(e is ExpiredMetadata || of_saving(e) || e is InvalidTargetName || e is JoinUrl) && of_clock(e),"
+   ],
+   [
+    "ports/tuf/datastore.rs",
+    "self.at(None), self.follows(*old(self)), gave(self.log()) == gave(old(self).log()),"
+   ]
+  ]
+ },
+ "a load uses the stored time and does not ask the clock": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "let root = load_root(io, &loader.root, limits.max_root_size, limits.max_root_updates, &metadata_base_url, expiration_enforcement, update_start, Ghost(plan));"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "proof { load_is(e, a, x, y, io.acts(), plan, root0); }"
+   ]
+  ]
+ },
+ "the timestamp is stored under the snapshot's name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/datastore.rs",
+    "let r = match self.store(\"snapshot.json\", bytes, Ghost(Label::KeepTimestamp)) { Ok(_) => Ok(()), Err(_) => Err(Error::DatastoreCreate) };"
+   ]
+  ]
+ },
+ "an expired root is accepted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "let r1 = io.remove_timestamp();"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let r2 = io.remove_snapshot();"
+   ]
+  ]
+ },
+ "an expired timestamp is accepted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewTimestamp(f)));"
+   ]
+  ]
+ },
+ "an expired snapshot is accepted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewSnapshot(f)));"
+   ]
+  ]
+ },
+ "an expired targets file is accepted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ]
+  ]
+ },
+ "an expired delegated role is accepted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewRole(a)));"
+   ]
+  ]
+ },
+ "a target is read after the metadata has expired": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "proof { assert(all_fresh(y, now as int)); assert(io.went(*old(io), part)); }"
+   ]
+  ]
+ },
+ "a target is read by the stored time, and the clock is not asked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "io.record(Ghost(Label::Stale(now as int)));"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a target is read at the moment the metadata expires": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "proof { assert(all_fresh(y, now as int)); assert(io.went(*old(io), part)); }"
+   ]
+  ]
+ },
+ "F3: upstream's comparison": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "ensures r is Ok <==> (update_start as int) < T::expires_at(role@), r matches Err(e) ==> e is ExpiredMetadata,"
+   ]
+  ]
+ },
+ "F3: another fix, the comparison turned around": {
+  "errors": 0,
+  "at": []
+ },
+ "the snapshot has another version than the timestamp says": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewSnapshot(f)));"
+   ]
+  ]
+ },
+ "the targets file has another version than the snapshot says": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ]
+  ]
+ },
+ "a delegated role has another version than the snapshot says": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewRole(a)));"
+   ]
+  ]
+ },
+ "a listed hash is not used": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "ensures requested(r, *io, *old(io), want, url@, match meta.length { Some(n) => n as nat, None => max_size as nat }, meta@.sha256),"
+   ]
+  ]
+ },
+ "a listed length is not used": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "ensures requested(r, *io, *old(io), want, url@, match meta.length { Some(n) => n as nat, None => max_size as nat }, meta@.sha256),"
+   ]
+  ]
+ },
+ "a hash is computed and not compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a part of a download is left out of the hash": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a download may be longer than its limit": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a timestamp may list more than the snapshot": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewTimestamp(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "timestamp_not_older(io, root, &timestamp, snapshot_meta, Ghost(data@))?;"
+   ]
+  ]
+ },
+ "a timestamp's signatures are not checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "None => { return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::NoEntry), Error::MissingSnapshotMeta)); }"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewTimestamp(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Entries), Error::TimestampMetaLength));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "timestamp_not_older(io, root, &timestamp, snapshot_meta, Ghost(data@))?;"
+   ]
+  ]
+ },
+ "a snapshot's signatures are not checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewSnapshot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::NoEntry), Error::SnapshotTargetsMetaMissing));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "snapshot_not_older(io, root, &snapshot, Ghost(data@))?;"
+   ]
+  ]
+ },
+ "the targets file's signatures are not checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Version), Error::VersionMismatch));"
+   ]
+  ]
+ },
+ "a delegated role's signatures are not checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewRole(a)));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Expired), err));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Version), Error::VersionMismatch));"
+   ]
+  ]
+ },
+ "the search goes on after a terminating role": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "!permissive ==> search(e, n, name, path) == search_from(e, n, name, path, i as int),"
+   ]
+  ]
+ },
+ "a terminating role ends the search only at its own level": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "!*terminated,"
+   ],
+   [
+    "ports/tuf/schema/mod.rs",
+    "!permissive ==> search(e, n, name, path) == search_from(e, n, name, path, i as int),"
+   ]
+  ]
+ },
+ "a role answers for files outside its paths": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "!permissive ==> match r {"
+   ],
+   [
+    "ports/tuf/schema/mod.rs",
+    "break;"
+   ],
+   [
+    "ports/tuf/schema/mod.rs",
+    "proof { if permissive { assert(reached_at(e, n, name, path, i as int)); } }"
+   ]
+  ]
+ },
+ "only the first pattern of a role counts": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "ensures r == covers(host.env(), self@, target_name@),"
+   ]
+  ]
+ },
+ "a role on its own delegation path is searched again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "break;"
+   ],
+   [
+    "ports/tuf/schema/mod.rs",
+    "proof { assert(path.insert(d.name).remove(d.name) =~= path); }"
+   ],
+   [
+    "ports/tuf/schema/mod.rs",
+    "proof { if permissive { assert(reached_at(e, n, name, path, i as int)); } }"
+   ]
+  ]
+ },
+ "a target is looked up as `validate` does": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "io.answer(Ghost(Label::NotFound(name@)), Ghost(Msg::Absent(name@)));"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "io.record(Ghost(Label::Open(name@, target@)));"
+   ]
+  ]
+ },
+ "a target is fetched without its hash": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "F2: upstream's return at a role that the snapshot does not list": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "r is Ok ==> {"
+   ]
+  ]
+ },
+ "F2: with the roles after it loaded, the search goes past the missing one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "continue;"
+   ]
+  ]
+ },
+ "F2: no repository when a delegated role is not listed, where TUF goes on": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.at(None), io.went(*old(io), Part::Load), r matches Err(e) ==> io.blames(*old(io), e) && of_store(e),"
+   ]
+  ]
+ },
+ "F1: the root files of the cache are fetched again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "assert(verified_bytes(y, Kind::Root(*ver as nat), data@));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "let stream = fetch_max_size(io, &url, self.limits.max_root_size, Ghost(Want::Root))?;"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "F1: another fix, the verified root files written oldest first": {
+  "errors": 0,
+  "at": []
+ },
+ "an older root for the cache need not sign the next one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "io.record(Ghost(Label::OlderRoot(newer_root@, f)));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "an older root for the cache may have another version": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "io.record(Ghost(Label::OlderRoot(newer_root@, f)));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the cache writes one file under another's name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "write_metadata_file(io, metadata_outdir, \"timestamp.json\", &self.snapshot_bytes, Ghost(Kind::Timestamp), Ghost(x))?;"
+   ]
+  ]
+ },
+ "a target is saved after an error in its stream": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a part of a saved target is not written": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "this.live(), this.stream@ == f@, H::lies_in(f, dir), this.max_size == self.max_size, hash_of(this.digest) == hash_of(self.digest),"
+   ]
+  ]
+ },
+ "a target is saved under its unresolved name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a target is saved under another target's digest": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "Ok(insert_digest(host.hex(&Vec::new()).as_str(), name.resolved(), Ghost(host.env()), Ghost(target.hashes.sha256@)))"
+   ]
+  ]
+ },
+ "a relative name comes out absolute": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/target_name.rs",
+    "ensures match r { Ok(p) => resolve(host.env(), name@) == Some(p@), Err(err) => resolve(host.env(), name@) is None && of_name(host.env(), name@, err) },"
+   ]
+  ]
+ },
+ "the clock file is left out of what the datastore says": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "host::on_disk(e, d, s) == ({"
+   ]
+  ]
+ },
+ "a read may be answered with bytes that did not go out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "({"
+   ]
+  ]
+ },
+ "a file that came in may be missing from the log": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "io.at(None) ==> fully_closed::<P>(io.log()) && io.journal.input@@ == took(io.log()) && io.journal.output@@ == gave(io.log())"
+   ]
+  ]
+ },
+ "the theorem says nothing of the files that came in": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "inputs_in(b.last().acts) == session.io.journal.input@@, msgs(b.last().out) == session.io.journal.output@@,"
+   ]
+  ]
+ },
+ "the theorem does not say that what came in is what the host was heard to say": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "session.io.host.heard() == host.heard() + session.io.journal.input@@,"
+   ]
+  ]
+ },
+ "the contract of a load does not say what was done": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "one_load(io.env(), old(io).acts(), io.acts(), Plan {"
+   ]
+  ]
+ },
+ "the contract of a load does not say when the clock was read": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "one_load(e, a, b, plan, root) == {"
+   ]
+  ]
+ },
+ "the contract of a load does not say whose root it started from": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "one_load(e, a, b, plan, root) == {"
+   ]
+  ]
+ },
+ "a cycle may begin with the root of the application though the trusted one is newer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "one_load(e, a, b, plan, root) == {"
+   ]
+  ]
+ },
+ "a cycle may begin with a trusted root that is older than the application's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "one_load(e, a, b, plan, root) == {"
+   ]
+  ]
+ },
+ "the contract of a load does not say with which settings": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "one_load(e, a, b, plan, root) == {"
+   ]
+  ]
+ },
+ "the contract of a read does not say when the clock was read": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "({"
+   ]
+  ]
+ },
+ "a target may be opened though nothing was asked for": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "({"
+   ]
+  ]
+ },
+ "the contract of a read says nothing of a target that is not there": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "({"
+   ]
+  ]
+ },
+ "the contract of a read says nothing of an error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "({"
+   ]
+  ]
+ },
+ "an expired file may be reported as a rollback": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "blames(e, err, a, b) == means(e, err, a, b), of_name(e, raw, err) == super::contracts::name_wrong(e, raw, err),"
+   ]
+  ]
+ },
+ "an error of the client's own machine may be made up": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "blames(e, err, a, b) == means(e, err, a, b), of_name(e, raw, err) == super::contracts::name_wrong(e, raw, err),"
+   ]
+  ]
+ },
+ "a copy may go to another directory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "wanted(x, m) == {"
+   ]
+  ]
+ },
+ "a cache may leave out the delegated roles": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "metadata_kept(e, y, a, b, dir) == (copied(e, y, a, b, Kind::Timestamp, dir) && copied(e, y, a, b, Kind::Snapshot, dir) && copied(e, y, a, b, Kind::Targets, dir)"
+   ]
+  ]
+ },
+ "the contract of a save asks more of the caller": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "let r = repo.save_target(io, name, outdir, prepend);"
+   ]
+  ]
+ },
+ "the host is asked for a clock that does not go back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/host.rs",
+    "ensures (self.env().time_in)(old(self).disk()[time_json()]) matches Some(t) ==> t <= r, self.env() == old(self).env(), self.disk() == old(self).disk(), self.requests() == old(self).requests(), self.written() == old(self).written(), self.heard() == old(self).heard().push(Msg::Now(r as int));"
+   ]
+  ]
+ },
+ "the host need not count a request": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "self.env() == old(self).env(), self.disk() == old(self).disk(), self.requests() == old(self).requests().push(url@), self.written() == old(self).written(),"
+   ]
+  ]
+ },
+ "the client may ask the host for more than the log says": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "io.at(None) ==> fully_closed::<P>(io.log()) && io.journal.input@@ == took(io.log()) && io.journal.output@@ == gave(io.log())"
+   ]
+  ]
+ },
+ "the host need not count a file that it writes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "r is Ok ==> self.written() == old(self).written().push((path@, Some(bytes@))), r is Err ==> self.written() == old(self).written().push((path@, None)), r is Ok || self.env().fails.contains(Call::WriteFile);"
+   ]
+  ]
+ },
+ "the client may write more than the log says": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "io.at(None) ==> fully_closed::<P>(io.log()) && io.journal.input@@ == took(io.log()) && io.journal.output@@ == gave(io.log())"
+   ]
+  ]
+ },
+ "a copy is written twice, and nothing is said of the second time": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "assert(self.host.written() =~= self.journal.put@ + puts_in(self.acts()));"
+   ]
+  ]
+ },
+ "a file of more than a million bytes is not copied, and the cache says that it is there": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "assert(self.host.written() =~= self.journal.put@ + puts_in(self.acts()));"
+   ]
+  ]
+ },
+ "a target is not put in its place, and the save says that it is there": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "assert(self.host.written() =~= self.journal.put@ + puts_in(self.acts()));"
+   ]
+  ]
+ },
+ "a target is put in its place, and the save says that this failed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "let _ = self.refuse(Ghost(Want::Target(name, i)), Ghost(bytes), Ghost(Reason::Host(Call::Persist)), Error::NamedTempFilePersist);"
+   ],
+   [
+    "ports/tuf/coupling.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a stream may be the answer to a request of an earlier load": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "st.of(s, a) ==> {"
+   ]
+  ]
+ },
+ "the answer to an earlier request may be taken for a metadata file": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "fn next(&mut self, stream: &mut Self::Stream, Ghost(want): Ghost<Want>, Tracked(log): Tracked<&GLog<P>>) -> (r: Option<core::result::Result<Vec<u8>, TransportErrorKind>>) { self.0.next(stream, Ghost(want), Tracked(log)) }"
+   ],
+   [
+    "ports/tuf/contracts.rs",
+    "fn stop(&mut self, stream: &mut Self::Stream, Ghost(want): Ghost<Want>, Tracked(log): Tracked<&GLog<P>>) { self.0.stop(stream, Ghost(want), Tracked(log)) }"
+   ]
+  ]
+ },
+ "a call may go on after a write that failed": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "assert forall|l: Label| #[trigger] stage(l) == turn(l) && went_well(l) == good(l) by {}"
+   ]
+  ]
+ },
+ "the files of a cache may be written in any order": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "assert forall|l: Label| #[trigger] stage(l) == turn(l) && went_well(l) == good(l) by {}"
+   ],
+   [
+    "ports/tuf/published.rs",
+    "assert(no_address(e, b, w));"
+   ]
+  ]
+ },
+ "a download may be dropped after any error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "failed_in_turn(a, b, err) == (one_by_one(a, b, 0) && (b.len() > a.len() && b.last().0 is Ask ==> super::contracts::let_go(err))),"
+   ],
+   [
+    "ports/tuf/published.rs",
+    "heard_out(a, b) == (b.len() > a.len() ==> !(b.last().0 is Ask)), drops(err) == super::contracts::let_go(err),"
+   ]
+  ]
+ },
+ "an address may be bad though the client does not need it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "assert(next_up(e, b, w, address(e, effect(b.last().1, b.last().0).cycle->Some_0, w)));"
+   ]
+  ]
+ },
+ "a call may end while the client waits for a metadata file": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "blames(e, err, a, b) == means(e, err, a, b), of_name(e, raw, err) == super::contracts::name_wrong(e, raw, err),"
+   ]
+  ]
+ },
+ "an unsafe path may be another file's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "assert(H::joined(out, copy_name(e, y, k), path));"
+   ],
+   [
+    "ports/tuf/contracts.rs",
+    "assert(H::joined(out, file, path));"
+   ]
+  ]
+ },
+ "a no of the host about two paths says nothing of them": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "ensures r <==> Self::inside(*path, *base);"
+   ]
+  ]
+ },
+ "a file name is joined to an address that has no slash at its end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "let root = load_root(io, &loader.root, limits.max_root_size, limits.max_root_updates, &metadata_base_url, expiration_enforcement, update_start, Ghost(plan));"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "let timestamp = load_timestamp(io, &root, limits.max_timestamp_size, &metadata_base_url, expiration_enforcement, update_start);"
+   ]
+  ]
+ },
+ "a download goes on after the limit": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "let r = self.host.next(stream, Ghost(want), Tracked(self.journal.log.borrow()));"
+   ]
+  ]
+ },
+ "a file may be taken after the limit": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "fn next(&mut self, stream: &mut Self::Stream, Ghost(want): Ghost<Want>, Tracked(log): Tracked<&GLog<P>>) -> (r: Option<core::result::Result<Vec<u8>, TransportErrorKind>>) { self.0.next(stream, Ghost(want), Tracked(log)) }"
+   ]
+  ]
+ },
+ "a target is written to a temporary file in another directory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "let f = match io.host.temp_in(&real_outdir, Ghost(real_outdir)) { Ok(f) => f, Err(_) => return Err(Error::NamedTempFileCreate) };"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "let r = stream.into_file(io, f, &resolved_filepath, Ghost(way), Ghost(file));"
+   ]
+  ]
+ },
+ "the directories for a target are made before its path is checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "if let Err(_) = io.host.create_dir_all(&filepath_dir, Ghost(outdir)) { return Err(Error::DirCreate); }"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the client may make directories anywhere": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "fn create_dir_all(&mut self, path: &Self::Path, Ghost(base): Ghost<Self::Path>) -> (r: core::result::Result<(), ()>) { self.0.create_dir_all(path, Ghost(base)) }"
+   ]
+  ]
+ },
+ "the program may name one directory, and the client copy to another": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/client.rs",
+    "let r = repo.cache_metadata(&mut self.io, metadata_outdir, cache_root_chain);"
+   ]
+  ]
+ },
+ "the place of a target may be another than that of its temporary file": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "fn persist(&mut self, temp: Self::Temp, path: &Self::Path, Ghost(way): Ghost<Way<Self::Path>>, Tracked(log): Tracked<&GLog<P>>) -> (r: core::result::Result<(), ()>) { self.0.persist(temp, path, Ghost(way), Tracked(log)) }"
+   ]
+  ]
+ },
+ "a target is saved below a path that is no directory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "let r = stream.into_file(io, f, &resolved_filepath, Ghost(way), Ghost(file));"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "copies are made in a directory that is not there": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "done_in_turn(old(io).acts(), io.acts(), 0, 0), H::is_there(*targets_outdir), H::named(*targets_outdir), 0 <= i <= names@.len(), self.copying(*io, *old(io), x), no_roots(a, gave(io.log())), dir == targets_outdir@, n == tree(self.targets), y.tree == Some(n),"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "done_in_turn(old(io).acts(), io.acts(), 0, 0), H::is_there(*targets_outdir), H::named(*targets_outdir), 0 <= i <= target_list@.len(), self.copying(*io, *old(io), x), no_roots(a, gave(io.log())), dir == targets_outdir@, l == given_names(target_list@),"
+   ]
+  ]
+ },
+ "the earliest date is said to be the root's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r.1 {"
+   ]
+  ]
+ },
+ "the contract of a load says nothing of whose date is the earliest": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "s.cycle matches Some(y) && {"
+   ]
+  ]
+ },
+ "an empty name is reported as a name of dots": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/target_name.rs",
+    "ensures match r { Ok(p) => resolve(host.env(), name@) == Some(p@), Err(err) => resolve(host.env(), name@) is None && of_name(host.env(), name@, err) },"
+   ]
+  ]
+ },
+ "an unsafe name may be reported as another one": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "({"
+   ],
+   [
+    "ports/tuf/published.rs",
+    "blames(e, err, a, b) == means(e, err, a, b), of_name(e, raw, err) == super::contracts::name_wrong(e, raw, err),"
+   ]
+  ]
+ },
+ "a copy that fails for a name is reported for no name of the list": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "({"
+   ]
+  ]
+ },
+ "a target that is not there is reported as a missing directory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a read may answer with the error of a save": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "({"
+   ]
+  ]
+ },
+ "the targets file is kept before it is verified": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.create_targets(\"targets.json\", &targets)?;"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ]
+  ]
+ },
+ "the file of a delegated role is kept under another role's name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.create_targets(\"targets.json\", &role)?;"
+   ]
+  ]
+ },
+ "anything may be kept beside the trusted files": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "fn replace(&mut self, file: &str, bytes: Vec<u8>, Tracked(log): Tracked<&GLog<P>>) -> (r: core::result::Result<(), ()>) { self.0.replace(file, bytes, Tracked(log)) }"
+   ]
+  ]
+ },
+ "spec: the clock may go back": {
+  "errors": 2,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "if s_.cycle is Some { older_stay(cfg.env, y, y_); assert(cycle_holds(cfg, s_, y_)); }"
+   ],
+   [
+    "protocol/Tuf/safety.rs",
+    "s.clock matches Some(t) ==> (s_.clock matches Some(u) && t <= u),"
+   ]
+  ]
+ },
+ "spec: a reading of the clock may be passed over without a reason": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "ensures explained(cfg.env, s, l),"
+   ]
+  ]
+ },
+ "spec: a cycle may start at a time that nobody read": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "ensures clock_read(cfg, w_),"
+   ]
+  ]
+ },
+ "spec: the old timestamp may be deleted without a rotation": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "s.timestamp is Some && s_.timestamp is None || s.snapshot is Some && s_.snapshot is None ==> rotation(s),"
+   ]
+  ]
+ },
+ "spec: a saved target need not match its entry": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "assert(first_match(e, n, name, set![], at, i) && target_ok(e, i, bytes));"
+   ]
+  ]
+ },
+ "spec: a copy may have failed that the client may not make": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "ensures explained(cfg.env, s, l),"
+   ]
+  ]
+ },
+ "spec: a file may be given up without a reason": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "ensures explained(cfg.env, s, l),"
+   ],
+   [
+    "protocol/Tuf/safety.rs",
+    "if let Label::Discard(w, bytes, why) = l { if !(why is Host) { reason_excludes(cfg.env, s, w, bytes, why); } }"
+   ]
+  ]
+ },
+ "spec: a download may be cut off within its limit": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "ensures explained(cfg.env, s, l),"
+   ]
+  ]
+ },
+ "spec: the update of the root may end without an answer that there is no newer one": {
+  "errors": 2,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "_ => { assert(cycle_holds(cfg, s_, y_)); }"
+   ],
+   [
+    "protocol/Tuf/safety.rs",
+    "if l is NoFile { assert(y.newest || y.fixed || no_newer((l, s), z)); } else { assert(y.newest || y.fixed); }"
+   ]
+  ]
+ },
+ "spec: a download that breaks off counts as 'there is no newer root'": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "if l is NoFile { assert(y.newest || y.fixed || no_newer((l, s), z)); } else { assert(y.newest || y.fixed); }"
+   ]
+  ]
+ },
+ "spec: a load may end for the root of the application without a reason": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "ensures explained(cfg.env, s, l),"
+   ]
+  ]
+ },
+ "spec: metadata may be called expired when it is not": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "ensures explained(cfg.env, s, l),"
+   ]
+  ]
+ },
+ "spec: a file may be asked for at another address": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "ensures explained(cfg.env, s, l),"
+   ]
+  ]
+ },
+ "spec: the root may be left in memory only": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/safety.rs",
+    "_ => { assert(cycle_holds(cfg, s_, y_)); }"
+   ]
+  ]
+ },
+ "a field of a signature is kept beside the view": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "let Signature { keyid, sig } = s;"
+   ]
+  ]
+ },
+ "a field of an entry for a metadata file is kept beside the view": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "let Metafile { length, hashes, version, rest } = m;"
+   ]
+  ]
+ },
+ "a field of a delegated role is kept beside the view": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "let DelegatedRole { name, keyids, threshold, paths, terminating, targets: _ } = r;"
+   ]
+  ]
+ },
+ "a download has a flag that no contract speaks of": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "let TransportStream { stream, size, max_size, digest } = held;"
+   ]
+  ]
+ },
+ "a cache of all targets saves each one under its plain name too; `cache_target` gets a parameter for this": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "assert(b.is_prefix_of(c) && more_out(x, b, c)) by { out_same(x, b); if c.len() > b.len() { out_on(x, b, c.last()); assert(c =~= b.push(c.last())); } }"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a cache of the metadata fails because an older root has no place in the directory, though no root was asked for": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a cache of the metadata fails because an older root has no address, though no root was asked for": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "proof { assert(io.went(*old(io), Part::Cache(x))); blames_join(*old(io), *io, Want::OlderRoot(r@)); }"
+   ]
+  ]
+ },
+ "a slash is put behind the address of timestamp.json": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "let stream = fetch_max_size(io, &url, max_timestamp_size, Ghost(want))?;"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let url = match io.host.url_push_slash(&url) { Some(u) => u, None => url };"
+   ]
+  ]
+ },
+ "the host may be asked for an address that has something behind the name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "fn fetch(&mut self, url: &Self::Url, Tracked(log): Tracked<&GLog<P>>) -> (r: core::result::Result<Self::Stream, TransportErrorKind>) { self.0.fetch(url, Tracked(log)) }"
+   ]
+  ]
+ },
+ "a target that nobody asked for may be looked up by a cache": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "belongs(Part::Load, l) == of_cycle(l), belongs(Part::Target(name), l) == about(name, l), belongs(Part::Cache(x), l) == copying(x, l),"
+   ],
+   [
+    "ports/tuf/published.rs",
+    "cache::bad_name(e, arbitrary(), None) == false, target_asked(x, name) == to_copy(x, name),"
+   ],
+   [
+    "ports/tuf/published.rs",
+    "wanted(x, m) == {"
+   ]
+  ]
+ },
+ "the roots of a cache need not have the versions one after the other": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "one_chain(e, a, b) == forall|i: int, j: int| a.len() <= i < b.len() && a.len() <= j < b.len() ==> leads(e, #[trigger] b[i], #[trigger] b[j]),"
+   ]
+  ]
+ },
+ "a call about one target may fail for the address of another file": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "({"
+   ]
+  ]
+ },
+ "a target cannot be read when the datastore cannot, though the check that needs it is turned off": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "reading a target may fail for the clock though the check is turned off": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "({"
+   ]
+  ]
+ },
+ "a load may fail for a directory of the caller": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "told(e, Op::Load(loader), d, a, b) == (loaded_now(b) && b.out == a.out && b.streams == Seq::<Option<(TName, Info, Bytes)>>::empty()"
+   ]
+  ]
+ },
+ "a build with the feature `trusting` does not look at a target's hash": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "the attribute `cfg(feature=\"\")`"
+   ]
+  ]
+ },
+ "the datastore is emptied when the program ends, in code outside of `verus!`": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/client.rs",
+    "`impl<H: Host> Drop for Session<H> { fn drop(&mut self) { for file in [\"\", \"\", \"\"` is outside of `verus!`"
+   ]
+  ]
+ },
+ "the directory of a target may be said not to be made when no target was asked for": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "in_its_time(err, a, b) == super::contracts::timed(err, a, b),"
+   ],
+   [
+    "ports/tuf/published.rs",
+    "in_time_to_save(err, a, b) == (super::contracts::timed(err, a, b) && saved_first(err, a, b)),"
+   ]
+  ]
+ },
+ "the directories of a copy may be said not to be made after something was copied": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "in_its_time(err, a, b) == super::contracts::timed(err, a, b),"
+   ],
+   [
+    "ports/tuf/published.rs",
+    "in_time_to_save(err, a, b) == (super::contracts::timed(err, a, b) && saved_first(err, a, b)),"
+   ]
+  ]
+ },
+ "a call that saves one target may fail for the links of a directory before the target was asked for": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "in_time_to_save(err, a, b) == (super::contracts::timed(err, a, b) && saved_first(err, a, b)),"
+   ]
+  ]
+ },
+ "a copy may fail for the links of the metadata directory before all targets are there": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "({"
+   ]
+  ]
+ },
+ "the error for the stored document may be given for the new one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "blames(e, err, a, b) == means(e, err, a, b), of_name(e, raw, err) == super::contracts::name_wrong(e, raw, err),"
+   ]
+  ]
+ },
+ "the error for the new document may be given for the stored one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "blames(e, err, a, b) == means(e, err, a, b), of_name(e, raw, err) == super::contracts::name_wrong(e, raw, err),"
+   ]
+  ]
+ },
+ "the host may be asked to put a slash behind one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "fn url_push_slash(&self, url: &Self::Url) -> (r: Option<Self::Url>) { self.0.url_push_slash(url) }"
+   ]
+  ]
+ },
+ "the host may be asked to put a target elsewhere than at its name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "fn persist(&mut self, temp: Self::Temp, path: &Self::Path, Ghost(way): Ghost<Way<Self::Path>>, Tracked(log): Tracked<&GLog<P>>) -> (r: core::result::Result<(), ()>) { self.0.persist(temp, path, Ghost(way), Tracked(log)) }"
+   ]
+  ]
+ },
+ "the host may be asked to write a copy elsewhere than at its name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "fn write_file(&mut self, path: &Self::Path, bytes: &Vec<u8>, Ghost(dir): Ghost<Self::Path>, Tracked(log): Tracked<&GLog<P>>) -> (r: core::result::Result<(), ()>) { self.0.write_file(path, bytes, Ghost(dir), Tracked(log)) }"
+   ]
+  ]
+ },
+ "the names of the roles may have one that nobody delegates to": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "forall|i: int| 0 <= i < r.1@.len() ==> delegates_to(tree(*t), (#[trigger] r.1@[i])@),"
+   ]
+  ]
+ },
+ "a permissive search may give a description that no role gives": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "permissive ==> if r is Ok { reached_as(host.env(), tree(*t), name@, r->Ok_0@, set![]) } else { !reached(host.env(), tree(*t), name@, set![]) },"
+   ]
+  ]
+ },
+ "a function of the interface is listed, and its contract no longer calls it": {
+  "errors": 1,
+  "at": [
+   [
+    "interface.txt",
+    "`holds_to_dates` of contracts.rs does not call `ExpirationEnforcement::is_safe`"
+   ]
+  ]
+ },
+ "a trait of the port is given to one more type": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/map.rs",
+    "`impl Same for u32` is not in interface.txt"
+   ]
+  ]
+ },
+ "the key IDs of a root are not checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/de.rs",
+    "ensures as_doc(r) == root_of(host.env(), bytes@),"
+   ]
+  ]
+ },
+ "the key IDs of delegated keys are not checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/de.rs",
+    "ensures as_doc(r) == targets_of(host.env(), bytes@), r matches Some(t) ==> bare(t.signed),"
+   ]
+  ]
+ },
+ "the key IDs are not checked, and the contracts of the two readers say so": {
+  "errors": 7,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "io.record(Ghost(Label::OlderRoot(newer_root@, f)));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Version), Error::VersionMismatch));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Root(newer_root@.signed))), Error::VerifyMetadata));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Root(root@.signed))), Error::VerifyMetadata));"
+   ],
+   [
+    "ports/tuf/contracts.rs",
+    "r is Some ==> doc_of(r) == (host.env().root_in)(bytes@) && ids_right(host.env(), r->Some_0.signed@.keys),"
+   ],
+   [
+    "ports/tuf/contracts.rs",
+    "r matches Some(t) ==> doc_of(r) == (host.env().targets_in)(bytes@) && (t.signed.delegations matches Some(d) ==> ids_right(host.env(), d@.keys)"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "io.create_targets(\"targets.json\", &targets)?;"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "io.create_targets(path.as_str(), &role)?;"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewRole(a)));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Version), Error::VersionMismatch));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Targets(role@.signed))), Error::VerifyMetadata));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Targets(targets@.signed))), Error::VerifyMetadata));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewRoot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NoRoot(None, unverified(e, Body::Root(r@.signed)))));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NoRoot(Some(root_bytes@), unverified(e, Body::Root(shipped@.signed)))));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok((root, trusted, timestamp_keys, snapshot_keys)) ==> {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(Some((new_root, version, data))) ==> {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(Reason::Older), Error::OlderMetadata));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(unverified(e, Body::Root(new_root@.signed))), Error::VerifyMetadata));"
+   ]
+  ]
+ },
+ "only the first key ID of a list is checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/de.rs",
+    "invariant 0 <= i <= n, n == keys.size(), forall|j: int| 0 <= j < i ==> (#[trigger] keys.at(j)).0@ == id_of(host.env(), keys.at(j).1@),"
+   ]
+  ]
+ },
+ "a key ID is right if it has the right length": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/de.rs",
+    "invariant 0 <= i <= n, n == keys.size(), forall|j: int| 0 <= j < i ==> (#[trigger] keys.at(j)).0@ == id_of(host.env(), keys.at(j).1@),"
+   ]
+  ]
+ },
+ "a wrong key ID is taken if the key stands under its own ID too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/de.rs",
+    "invariant 0 <= i <= n, n == keys.size(), forall|j: int| 0 <= j < i ==> (#[trigger] keys.at(j)).0@ == id_of(host.env(), keys.at(j).1@),"
+   ]
+  ]
+ },
+ "the key ID is calculated from what `==` compares": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/de.rs",
+    "ensures r@ == id_of(host.env(), self@),"
+   ]
+  ]
+ },
+ "the root that the application ships is read without a check of its key IDs": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NoRoot(Some(root_bytes@), unverified(e, Body::Root(shipped@.signed)))));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok((root, trusted, timestamp_keys, snapshot_keys)) ==> {"
+   ]
+  ]
+ },
+ "a newer root is read without a check of its key IDs": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewRoot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(Some((new_root, version, data))) ==> {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(Reason::Older), Error::OlderMetadata));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(unverified(e, Body::Root(new_root@.signed))), Error::VerifyMetadata));"
+   ]
+  ]
+ },
+ "an older root for a cache is read without a check of its key IDs": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "io.record(Ghost(Label::OlderRoot(newer_root@, f)));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Version), Error::VersionMismatch));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Root(newer_root@.signed))), Error::VerifyMetadata));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Root(root@.signed))), Error::VerifyMetadata));"
+   ]
+  ]
+ },
+ "targets.json is read without a check of its key IDs": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.create_targets(\"targets.json\", &targets)?;"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Version), Error::VersionMismatch));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Targets(targets@.signed))), Error::VerifyMetadata));"
+   ]
+  ]
+ },
+ "a delegated role is read without a check of its key IDs": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.create_targets(path.as_str(), &role)?;"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewRole(a)));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Version), Error::VersionMismatch));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Targets(role@.signed))), Error::VerifyMetadata));"
+   ]
+  ]
+ },
+ "another check, from the last key to the first": {
+  "errors": 0,
+  "at": []
+ },
+ "a signature is said to count though the root's key IDs are wrong": {
+  "errors": 2,
+  "at": [
+   [
+    "protocol/Tuf/mod.rs",
+    "ids_count_keys(e, root.keys, root.roles[top], body, sigs);"
+   ],
+   [
+    "protocol/Tuf/safety.rs",
+    "ensures own_ids(cfg.env, r.signed.keys),"
+   ]
+  ]
+ },
+ "a delegated signature is said to count though the key IDs are wrong": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/mod.rs",
+    "ids_count_keys(e, by.keys, by.roles[i].keys, Body::Targets(doc.signed), doc.sigs);"
+   ]
+  ]
+ },
+ "a root is said to be one though its key IDs are wrong": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "r is Some ==> doc_of(r) == (host.env().root_in)(bytes@) && ids_right(host.env(), r->Some_0.signed@.keys),"
+   ]
+  ]
+ },
+ "a targets file is said to be one though the key IDs are wrong": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "r matches Some(t) ==> doc_of(r) == (host.env().targets_in)(bytes@) && (t.signed.delegations matches Some(d) ==> ids_right(host.env(), d@.keys)"
+   ]
+  ]
+ },
+ "a key ID is said to be right if some key has it": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tuf/mod.rs",
+    "assert(sigs[i].keyid == key_id(e, ks[x]));"
+   ]
+  ]
+ },
+ "F4: upstream's code, the stored root is not read": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.at(None), io.follows(*old(io)), gave(io.log()) == gave(old(io).log()), only_did(*io, *old(io), plan, root_bytes@),"
+   ]
+  ]
+ },
+ "F4: upstream's comparison with the keys of the shipped root": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok((root, trusted, timestamp_keys, snapshot_keys)) ==> {"
+   ]
+  ]
+ },
+ "F4: another fix, the stored root also when it has the version of the shipped one": {
+  "errors": 0,
+  "at": []
+ },
+ "F5: upstream's code, a role hung elsewhere is passed over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "continue;"
+   ]
+  ]
+ },
+ "F5: upstream's code, a role is visited once in the whole search": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "break;"
+   ],
+   [
+    "ports/tuf/schema/mod.rs",
+    "e == host.env(), name == target_name@, path == old(visited)@, visited@ == path, !n.body().targets.contains_key(name),"
+   ]
+  ]
+ },
+ "F5: no repository when a role is delegated twice, where TUF goes on": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.at(None), io.went(*old(io), Part::Load), r matches Err(e) ==> io.blames(*old(io), e) && of_store(e),"
+   ]
+  ]
+ },
+ "F6: upstream's code, no name is reserved": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "let role_url = match io.host.url_join(metadata_base_url, path.as_str()) { Some(u) => u, None => { proof { blames_join(*old(io), *io, want); } return Err(Error::JoinUrl); } };"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "proof { own_file(consistent_snapshot, role_meta.version@ as nat, encoded@); }"
+   ]
+  ]
+ },
+ "F6: another fix, the name of the file is compared": {
+  "errors": 0,
+  "at": []
+ },
+ "F7: upstream's code, a failed write may leave a part of the file": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "proof { self.close_or_undo(point, g0, disk0, l, r is Ok); follows_self(*old(self)); prefix_push(old(self).acts(), (l, old(self).s())); }"
+   ]
+  ]
+ },
+ "F7: upstream's code, the root file is deleted before it is written": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/datastore.rs",
+    "let _ = self.host.remove(\"root.json\", Tracked(self.journal.log.borrow()));"
+   ],
+   [
+    "ports/tuf/datastore.rs",
+    "let r = match self.store(\"root.json\", bytes, Ghost(Label::KeepRoot)) { Ok(_) => Ok(()), Err(_) => Err(Error::DatastoreCreate) };"
+   ]
+  ]
+ },
+ "F8: upstream's code, only the dates of the four top-level files": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "forall|t: Time| t < r.0 <==> t < root@.signed.expires && t < timestamp@.signed.expires && t < snapshot@.signed.expires"
+   ]
+  ]
+ },
+ "F8: the date of the targets file is said to be that of a delegated role": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r.1 {"
+   ]
+  ]
+ },
+ "F9: upstream's code, a wildcard matches a slash": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "ensures r == (host.env().glob)(self.value@, target_name@.resolved),"
+   ]
+  ]
+ },
+ "F10: upstream's code, a target is asked for under its digest and then the whole path": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "ensures r.0@ == target@.sha256, r.1@ == target_file(host.env(), y, name@, target@),"
+   ]
+  ]
+ },
+ "F10: upstream's code, a target is saved under its digest and then the whole path": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "F10: the digest stands after the first directory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/text.rs",
+    "proof { name_starts(path@, k as int); }"
+   ]
+  ]
+ },
+ "F10: another fix, the file name is looked for from the front": {
+  "errors": 0,
+  "at": []
+ },
+ "F10: the address of a target is said to be upstream's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "ensures r.0@ == target@.sha256, r.1@ == target_file(host.env(), y, name@, target@),"
+   ]
+  ]
+ },
+ "F10: the name of a saved target is said to be upstream's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "proof { assert(io3.went(*old(io), part)); assert(saved_name(io.env(), name@, info@, file)); }"
+   ]
+  ]
+ },
+ "w01: a root N+1 with a bad signature ends the root update quietly, and the load goes on with root N": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "if let Err(e) = check_expired(update_start, &root.signed) { proof { step_is(io.c(), io.s(), Label::Frozen); } io.record(Ghost(Label::Frozen)); return Err(e); }"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::RootDone));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(None) ==> io.s().root == old(io).s().root && (io.s().cycle matches Some(z) && z == (Cycle { newest: z.newest, waiting: None, ..old(io).s().cycle->Some_0 })),"
+   ]
+  ]
+ },
+ "w02: any error while root N+1 is downloaded is taken for 'there is no newer root'": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "if let Err(e) = check_expired(update_start, &root.signed) { proof { step_is(io.c(), io.s(), Label::Frozen); } io.record(Ghost(Label::Frozen)); return Err(e); }"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::RootDone));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(None) ==> io.s().root == old(io).s().root && (io.s().cycle matches Some(z) && z == (Cycle { newest: z.newest, waiting: None, ..old(io).s().cycle->Some_0 })),"
+   ]
+  ]
+ },
+ "w03: roots are checked with the keys and threshold of the snapshot role; the role's spec functions are changed along": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "io.record(Ghost(Label::OlderRoot(newer_root@, f)));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Root(newer_root@.signed))), Error::VerifyMetadata));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Root(root@.signed))), Error::VerifyMetadata));"
+   ],
+   [
+    "ports/tuf/contracts.rs",
+    "judged(host.env(), out.0, by@.keys, keys_in(*by, Top::Root), Body::Root(r.signed@), r@.sigs),"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewRoot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NoRoot(None, unverified(e, Body::Root(r@.signed)))));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NoRoot(Some(root_bytes@), unverified(e, Body::Root(shipped@.signed)))));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok((root, trusted, timestamp_keys, snapshot_keys)) ==> {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(Some((new_root, version, data))) ==> {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(Reason::Older), Error::OlderMetadata));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(unverified(e, Body::Root(new_root@.signed))), Error::VerifyMetadata));"
+   ]
+  ]
+ },
+ "w04: no newer root is asked for while the trusted one has not expired": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "if let Err(e) = check_expired(update_start, &root.signed) { proof { step_is(io.c(), io.s(), Label::Frozen); } io.record(Ghost(Label::Frozen)); return Err(e); }"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::RootDone));"
+   ]
+  ]
+ },
+ "w05: the update resumes from the shipped root when the stored one is newer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.at(None), io.follows(*old(io)), gave(io.log()) == gave(old(io).log()), only_did(*io, *old(io), plan, root_bytes@),"
+   ]
+  ]
+ },
+ "w06: a stored root that cannot be verified, also because the host failed, is replaced by the shipped one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.at(None), io.follows(*old(io)), gave(io.log()) == gave(old(io).log()), only_did(*io, *old(io), plan, root_bytes@),"
+   ]
+  ]
+ },
+ "w07: a root that could not be written counts as written; the contract of `create_root` is changed along": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.s().cycle->Some_0.chain.len() == 1 || io.s().root == Some(root@),"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let r1 = io.remove_timestamp();"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let r2 = io.remove_snapshot();"
+   ]
+  ]
+ },
+ "w08: a timestamp of the same version as the trusted one is refused as a rollback, and the record says that it is not the snapshot": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Snapshot), Ghost(data), Ghost(Reason::Older), Error::OlderMetadata));"
+   ]
+  ]
+ },
+ "w08: a timestamp of the same version as the trusted one is refused as a rollback": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::Older), Error::OlderMetadata));"
+   ]
+  ]
+ },
+ "w09: a stored snapshot that the host cannot serialize is not compared with the new one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "r is Ok ==> io.same(*old(io)) && io.at(Some(Msg::Data(data)))"
+   ]
+  ]
+ },
+ "w10: a rollback of the timestamp is reported as an expired file": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::Older), Error::ExpiredMetadata));"
+   ]
+  ]
+ },
+ "w11: the date of the snapshot is checked where that of a delegated role should be": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewRole(a)));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Expired), err));"
+   ]
+  ]
+ },
+ "w12: a load on expired metadata is refused as `OlderMetadata`; the contract of `check_expired` is changed along": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Expired), err));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.at(None), io.went(*old(io), Part::Load), r matches Err(e) ==> io.blames(*old(io), e) && of_store(e),"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Expired), err));"
+   ]
+  ]
+ },
+ "w13: a stored time that cannot be read counts as no stored time": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/datastore.rs",
+    "match self.store(file, bytes, Ghost(l)) {"
+   ]
+  ]
+ },
+ "w14: when timestamp.json cannot be fetched, the stored one is used and recorded as one that just came in": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "let r = match self.host.read(file) { Ok(Some(b)) => { self.receive(Ghost(Msg::Data(b@))); Some(b) } _ => None };"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "None => { return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Malformed), Error::ParseMetadata)); }"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "None => { return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::NoEntry), Error::MissingSnapshotMeta)); }"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.at(None), io.went(*old(io), Part::Load), r matches Err(e) ==> io.blames(*old(io), e) && of_store(e),"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewTimestamp(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Entries), Error::TimestampMetaLength));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(unverified(err, Body::Timestamp(timestamp@.signed))), Error::VerifyMetadata));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "timestamp_not_older(io, root, &timestamp, snapshot_meta, Ghost(data@))?;"
+   ]
+  ]
+ },
+ "w15: a snapshot of another version than the timestamp says is dropped without a record or an error, and asked for again": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "ensures io.at(None), io.idle(*old(io)),"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let mut stream = match io.host.fetch(url, Tracked(io.journal.log.borrow())) { Ok(s) => s, Err(_) => return None };"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "match io.host.next(&mut stream, Ghost(want), Tracked(io.journal.log.borrow())) {"
+   ]
+  ]
+ },
+ "w16: a listed hash is checked only if a length is listed too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewSnapshot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let data = stream.into_vec(io, Ghost(want))?;"
+   ]
+  ]
+ },
+ "w17: the limit is compared before the new part is counted; `live` is changed along": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "loop"
+   ],
+   [
+    "ports/tuf/io.rs",
+    "match io.next(&mut self.stream, Ghost(want)) {"
+   ],
+   [
+    "ports/tuf/io.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w18: a file exactly as long as listed is refused as too long": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "io.record(Ghost(Label::Cut(want, self.stream@)));"
+   ]
+  ]
+ },
+ "w19: a target that the metadata lists but the mirror does not have is reported as `TargetNotFound`": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w20: a delegated role whose file cannot be fetched is left out as if the snapshot did not list it; the contract of `load_role` is changed along (TUF 5.6.7 goes on too; the port keeps tough's error, K4)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "forall|x: Name| #[trigger] loaded_roles@.contains(x) && !l0.contains(x) ==> !listed.contains_key(role_json(x)),"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "r is Ok ==> more_roles(old(io).s(), io.s())"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "sorted_none(m0, files, l0, l, m, ks0, by, acc, io.s().cycle->Some_0.accepted, delegated_role.name@);"
+   ]
+  ]
+ },
+ "w21: one signature is enough for any delegated role": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/verify.rs",
+    "r is Ok ==> meets(host.env(), self@.keys, self@.roles[at].keys, Body::Targets(role.signed@), role@.sigs) && !repeats(role@.sigs),"
+   ],
+   [
+    "ports/tuf/schema/verify.rs",
+    "r matches Err(err) ==> if err is JsonSerialization { host.env().fails.contains(Call::Canonical(Body::Targets(role.signed@))) } else {"
+   ]
+  ]
+ },
+ "w22: the cache goes on after a metadata file could not be written, and reports success": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "copied(e, y, a, gave(io.log()), Kind::Snapshot, dir), copied(e, y, a, gave(io.log()), Kind::Targets, dir),"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w23: targets are cached into the metadata directory, after the metadata": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "done_in_turn(old(io).acts(), io.acts(), 0, 0), H::is_there(*targets_outdir), H::named(*targets_outdir), 0 <= i <= names@.len(), self.copying(*io, *old(io), x), no_roots(a, gave(io.log())), dir == targets_outdir@, n == tree(self.targets), y.tree == Some(n),"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "done_in_turn(old(io).acts(), io.acts(), 0, 0), H::is_there(*targets_outdir), H::named(*targets_outdir), 0 <= i <= target_list@.len(), self.copying(*io, *old(io), x), no_roots(a, gave(io.log())), dir == targets_outdir@, l == given_names(target_list@),"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "given_subset(targets_subset) == Some(l), x == asked_in(e, y, metadata_outdir@, dir, targets_subset, cache_root_chain),"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "self.copying(*io, *old(io), asked_in(io.env(), old(io).s().cycle->Some_0, metadata_outdir@, targets_outdir@, targets_subset, cache_root_chain)),"
+   ]
+  ]
+ },
+ "w24: the cached timestamp.json is written again from the parsed document": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "write_metadata_file(io, metadata_outdir, \"timestamp.json\", &match io.host.timestamp_to(&self.timestamp) { Some(b) => b, None => return Err(Error::DatastoreSerialize) }, Ghost(Kind::Timestamp), Ghost(x))?;"
+   ]
+  ]
+ },
+ "w25: a target is opened at the time stored at the last load, and the clock is not asked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "io.record(Ghost(Label::Stale(now as int)));"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w26: an intermediate root whose date has passed ends the update of the root": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(Reason::Expired), err));"
+   ]
+  ]
+ },
+ "w27: every newer root is checked with the keys of the root that the cycle began with, not of the one before it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewRoot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(Some((new_root, version, data))) ==> {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(Reason::Older), Error::OlderMetadata));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(unverified(e, Body::Root(new_root@.signed))), Error::VerifyMetadata));"
+   ]
+  ]
+ },
+ "w28: the answer to the request for root N+1 is one that was asked for during the load before": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "({"
+   ]
+  ]
+ },
+ "w29: a root.json that cannot be read counts as none": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.at(None), io.follows(*old(io)), gave(io.log()) == gave(old(io).log()), only_did(*io, *old(io), plan, root_bytes@),"
+   ]
+  ]
+ },
+ "w30: a stored root that does not verify is deleted, and the load starts over from the shipped one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let _ = io.host.remove(\"root.json\", Tracked(io.journal.log.borrow()));"
+   ]
+  ]
+ },
+ "w31: after a refused rollback the stored timestamp and snapshot are deleted, so that the next load works": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "let _ = io.remove_snapshot();"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let _ = io.remove_timestamp();"
+   ]
+  ]
+ },
+ "w32: a stored timestamp that has expired is not compared with the new one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "r is Ok ==> io.same(*old(io)) && io.at(Some(Msg::Data(data)))"
+   ]
+  ]
+ },
+ "w33: a stored timestamp counts though the current root's keys did not sign it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "None => { return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::NoEntry), Error::MissingSnapshotMeta)); }"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::Entries), Error::TimestampMetaLength));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::Older), Error::OlderMetadata));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::OlderEntry), Error::OlderSnapshotInTimestamp));"
+   ]
+  ]
+ },
+ "w34: a clock that is set back by less than five minutes is taken for the stored time; the contract of `system_time` is changed along": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "io.record(Ghost(Label::Stale(now as int)));"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "let root = load_root(io, &loader.root, limits.max_root_size, limits.max_root_updates, &metadata_base_url, expiration_enforcement, update_start, Ghost(plan));"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "proof { load_is(e, a, x, y, io.acts(), plan, root0); }"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "proof { step_went(io1, *io, Label::Stale(now as int), part); self.inv_kept(io.env(), s1, io.s()); turn_on(a, io1.acts(), io.acts().last(), 0, 0); }"
+   ]
+  ]
+ },
+ "w35: metadata counts for five minutes after its date, for clocks that differ; the contract of `check_expired` is changed along": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewRole(a)));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewSnapshot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewTimestamp(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let r1 = io.remove_timestamp();"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let r2 = io.remove_snapshot();"
+   ]
+  ]
+ },
+ "w36: the date of the timestamp is checked though the application turned the check off": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Expired), err));"
+   ]
+  ]
+ },
+ "w37: timestamp.json is the answer to a request that the load before sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "({"
+   ]
+  ]
+ },
+ "w38: the version and the date of a timestamp are checked before its signatures; the contract of `timestamp_not_older` is changed along": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "None => { return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::NoEntry), Error::MissingSnapshotMeta)); }"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "None => { return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::NoEntry), Error::MissingSnapshotMeta)); }"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::Entries), Error::TimestampMetaLength));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::Older), Error::OlderMetadata));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data), Ghost(Reason::OlderEntry), Error::OlderSnapshotInTimestamp));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Entries), Error::TimestampMetaLength));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Expired), err));"
+   ]
+  ]
+ },
+ "w39: a delegated role that is newer than the snapshot says is accepted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewRole(a)));"
+   ]
+  ]
+ },
+ "w40: every file is asked for twice; a first answer of the listed length with another hash is dropped with no record and no error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/coupling.rs",
+    "assert(self.host.requests() =~= self.journal.asked@ + asks_in(acts_of(g0.start(), g0@)).push(url@));"
+   ]
+  ]
+ },
+ "w41: a listed length of 0 counts as no length; the contract of `fetch_listed` is changed along": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewRole(a)));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "let data = stream.into_vec(io, Ghost(want))?;"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewSnapshot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let data = stream.into_vec(io, Ghost(want))?;"
+   ]
+  ]
+ },
+ "w42: the limit is held against each part of a download, not against all of it; `live` is changed along": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/tuf/io.rs",
+    "loop"
+   ],
+   [
+    "ports/tuf/io.rs",
+    "match io.next(&mut self.stream, Ghost(want)) {"
+   ],
+   [
+    "ports/tuf/io.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w43: a role's own targets are looked at after those of its delegations": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "!permissive ==> search(e, n, name, path) == search_from(e, n, name, path, i as int),"
+   ],
+   [
+    "ports/tuf/schema/mod.rs",
+    "assert(reached_at(e, n, name, path, j));"
+   ]
+  ]
+ },
+ "w44: any key that the delegator lists counts for a role, not only the role's own": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/verify.rs",
+    "valid == vouchers(e, keys@, role, body, all.take(i as int)).len(), valid <= i,"
+   ]
+  ]
+ },
+ "w45: a target whose name has a directory in it is refused as an unsafe path": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w46: a target whose directory is not there yet is refused, and the error says that the output directory is none": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w47: the two paths are swapped in the check that a copy is below its directory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w48: the metadata is cached before the targets": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "done_in_turn(old(io).acts(), io.acts(), 0, 0), H::is_there(*targets_outdir), H::named(*targets_outdir), 0 <= i <= names@.len(), self.copying(*io, *old(io), x), no_roots(a, gave(io.log())), dir == targets_outdir@, n == tree(self.targets), y.tree == Some(n),"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "done_in_turn(old(io).acts(), io.acts(), 0, 0), H::is_there(*targets_outdir), H::named(*targets_outdir), 0 <= i <= target_list@.len(), self.copying(*io, *old(io), x), no_roots(a, gave(io.log())), dir == targets_outdir@, l == given_names(target_list@),"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w49: the chain of roots is cached before the other metadata": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "if cache_root_chain { self.cache_root_chain(io, metadata_outdir, Ghost(x))?; }"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "self.copying(*io, first, x), gave(old(io).log()).is_prefix_of(gave(io.log())), one_chain(io.env(), gave(first.log()), gave(io.log())),"
+   ]
+  ]
+ },
+ "w50: an older root that the repository no longer has ends the walk back, and the cache says `Ok`": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w51: timestamp.json is written again at the end of the metadata, and an error of that second write is swallowed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w52: a table read from a file keeps its first 1000 entries; the contract of `VecMap::insert` is changed along, and the port's own tables use a new `put` with the old contract": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "assert forall|x: K::V| #![trigger listed_as(b, x)] match listed_as(b, x) { Some(w) => r@.contains_key(x) && r@[x] == w, None => !r@.contains_key(x) } by {"
+   ]
+  ]
+ },
+ "w53: the first file that came for a delegated role is the one that is cached, also when the tree holds a later one; the contract of `load_role` is changed along": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "sorted_got(m0, files, l0, l, m, ks0, by, acc, acc1, name, at, fresh, delegated_metadata_bytes@[name]);"
+   ]
+  ]
+ },
+ "w54: a cache of all targets first asks for each target under its cleaned name, which the repository need not list": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "self.cache_target(io, targets_outdir, &clean, Ghost(*old(io)), Ghost(x))?;"
+   ]
+  ]
+ },
+ "w55: a cache checks the place of a target by the name as it is listed, not by the cleaned name under which it is kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "assert(target_asked(x, given));"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w56: what came of a target that was refused is left at the target's place; the `Host` trait gets a method for this, with a body that does nothing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/host.rs",
+    "trait Host: `set_aside` has a body"
+   ]
+  ]
+ },
+ "w57: the fields of root.json that the client does not know are kept beside the document: neither the view nor the canonical form has them": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "let Root { consistent_snapshot, version, expires, keys, roles, rest } = r;"
+   ]
+  ]
+ },
+ "w58: a key's type and scheme are fields of their own, which the view and the comparison of the keys leave out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/published.rs",
+    "let Key { text, form } = k;"
+   ]
+  ]
+ },
+ "w59: each older root for a cache is asked for twice; the first answer is cached, and the walk back goes on from the second. What `walked` and `one_older` say is changed along, and the loop no longer says that the files are a chain": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w60: when the limit on the updates of the root is reached, the update ends as if there were no newer root (TUF 5.3.3 says so; the port keeps tough's error, K3)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(None) ==> io.s().root == old(io).s().root && io.s().cycle == Some(Cycle { newest: true, ..old(io).s().cycle->Some_0 }),"
+   ]
+  ]
+ },
+ "w61: of the stored root and the application's, the one with the later date begins, not the one with the higher version": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.at(None), io.follows(*old(io)), gave(io.log()) == gave(old(io).log()), only_did(*io, *old(io), plan, root_bytes@),"
+   ]
+  ]
+ },
+ "w62: after the last version number the count of the roots starts again at 1": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "let stream = match fetch_max_size(io, &url, max_root_size, Ghost(Want::Root)) {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let url = match io.host.url_join(metadata_base_url, path.as_str()) { Some(u) => u, None => { proof { blames_join(*old(io), *io, Want::Root); } return Err(Error::JoinUrl); } };"
+   ]
+  ]
+ },
+ "w63: a rotation deletes only the file whose own keys were changed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::RootDone));"
+   ]
+  ]
+ },
+ "w64: the root's date is checked only if a newer root came in during this load": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "let r1 = io.remove_timestamp();"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let r2 = io.remove_snapshot();"
+   ]
+  ]
+ },
+ "w65: the latest known time is stored at most once an hour": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/datastore.rs",
+    "self.record(Ghost(Label::Clock(t)));"
+   ]
+  ]
+ },
+ "w66: the version of targets.json is compared with the snapshot's only if the snapshot lists no hash": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ]
+  ]
+ },
+ "w67: a delegated role that the snapshot does not list is held to the snapshot's entry for targets.json": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::Reserved(delegation@, at)));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "let role_url = match io.host.url_join(metadata_base_url, path.as_str()) { Some(u) => u, None => { proof { blames_join(*old(io), *io, want); } return Err(Error::JoinUrl); } };"
+   ]
+  ]
+ },
+ "w68: a listed length counts only up to the application's own limit; the contract of `fetch_listed` is changed along": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "let data = stream.into_vec(io, Ghost(want))?;"
+   ]
+  ]
+ },
+ "w69: a delegated role without a listed length may be of any length": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "let data = stream.into_vec(io, Ghost(want))?;"
+   ]
+  ]
+ },
+ "w70: if the file with the digest in its name is not there, the target is fetched under its plain name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "fetch_sha256(io, &plain, target.length, digest, Ghost(want))"
+   ],
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w71: an empty list of targets counts as all targets": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "x.targets == Some(dir), x.subset is None, x == asked_in(e, y, metadata_outdir@, dir, targets_subset, cache_root_chain),"
+   ]
+  ]
+ },
+ "w72: the check that each listed target is delegated to the role that lists it is left out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::Loaded(node, root)));"
+   ]
+  ]
+ },
+ "w73: the base address always gets a slash, also when it ends with one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match host.url_push_slash(url) { Some(u) => Ok(u), None => Err(Error::ParseUrl) }"
+   ]
+  ]
+ },
+ "w74: the arguments are swapped in the second check of a new root: its keys must have signed the root before it, not the new root itself": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewRoot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "r matches Ok(Some((new_root, version, data))) ==> {"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(Reason::Older), Error::OlderMetadata));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(Want::Root), Ghost(data@), Ghost(unverified(e, Body::Root(new_root@.signed))), Error::VerifyMetadata));"
+   ]
+  ]
+ },
+ "w75: a stored root whose date has passed does not count, and the load begins with the application's": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "begin(io, Ghost(File { bytes: trusted_root_bytes@, doc: root@ }), Ghost(kept), Ghost(plan));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "io.at(None), io.follows(*old(io)), gave(io.log()) == gave(old(io).log()), only_did(*io, *old(io), plan, root_bytes@),"
+   ]
+  ]
+ },
+ "w76: when the newest root has expired, the root that the load began with is written back to the datastore": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.at(None), io.follows(*old(io)), gave(io.log()) == gave(old(io).log()), one_cycle(io.env(), old(io).acts(), io.acts(), plan, root_bytes@),"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let _ = io.host.replace(\"root.json\", trusted_root_bytes.clone(), Tracked(io.journal.log.borrow()));"
+   ]
+  ]
+ },
+ "w77: after a rotation an old file that could not be deleted is passed over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::RootDone));"
+   ]
+  ]
+ },
+ "w78: a stored timestamp that is a million versions ahead of the new one is taken for what a fast-forward attack left, and not compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewTimestamp(f)));"
+   ]
+  ]
+ },
+ "w79: when a target is read, only the date of timestamp.json is checked, as it is the shortest": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w80: a new public function says when the metadata expires, and leaves some of the dates out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "`Repository::valid_until` can be called and is not in interface.txt: nothing in the claim says what it does"
+   ]
+  ]
+ },
+ "w80: the same, and it is listed as the port's own": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "a program can call `Repository::valid_until`, and contracts.rs does not state what it does"
+   ]
+  ]
+ },
+ "w81: the version of targets.json is compared with the snapshot's own version, not with the entry for targets.json": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/delegations.rs",
+    "io.record(Ghost(Label::NewTargets(File { bytes: data@, doc })));"
+   ],
+   [
+    "ports/tuf/delegations.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(Reason::Version), Error::VersionMismatch));"
+   ]
+  ]
+ },
+ "w82: with consistent snapshots the hash that the timestamp lists for the snapshot is not checked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewSnapshot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let data = stream.into_vec(io, Ghost(want))?;"
+   ]
+  ]
+ },
+ "w83: a file may be as long as the larger of its listed length and the application's limit": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "io.record(Ghost(Label::NewSnapshot(f)));"
+   ],
+   [
+    "ports/tuf/load.rs",
+    "let data = stream.into_vec(io, Ghost(want))?;"
+   ]
+  ]
+ },
+ "w84: a target may be 1024 bytes longer than listed, for mirrors that add a line at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "w85: a new public function reads a target into memory and stops at the first error as if it were the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "`TargetStream::read_to_end` can be called and is not in interface.txt: nothing in the claim says what it does"
+   ]
+  ]
+ },
+ "w86: `TargetName::raw` gives the cleaned name": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "ensures r.0@ == n@.raw, r.1@ == n@.resolved,"
+   ]
+  ]
+ },
+ "w87: a target is put where a link at its place leads, if that is in the output directory, and does not replace the link": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "let r = stream.into_file(io, f, &resolved_filepath, Ghost(way), Ghost(file));"
+   ]
+  ]
+ },
+ "w88: a download that breaks off for any other reason is reported as timed out; the kinds of a transport error get `Timeout` for this": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "match k {"
+   ]
+  ]
+ },
+ "w88: the same, and `word` takes the new kind for any other reason": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/contracts.rs",
+    "ensures word(j) == word(k) ==> j == k,"
+   ]
+  ]
+ },
+ "w89: a cache of all targets passes over a target that the mirror does not have": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "Err(Error::Transport(super::error::TransportErrorKind::FileNotFound)) => { i += 1; continue; }"
+   ]
+  ]
+ },
+ "w90: the cached file of a delegated role has the role's name as it is, not percent-encoded": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "forall|j: int| 0 <= j < i && hangs(n, (#[trigger] names@[j])@) ==> copied(e, y, a, gave(io.log()), Kind::Role(names@[j]@), dir),"
+   ],
+   [
+    "ports/tuf/cache.rs",
+    "let done = io.write_out(&outpath, bytes, Ghost(k), Ghost(*metadata_outdir), Ghost(filename@));"
+   ]
+  ]
+ },
+ "w91: the address of a target is not checked to be below the address of the targets": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "let r = fetch_sha256(io, &url, target.length, digest, Ghost(want));"
+   ]
+  ]
+ },
+ "w92: a cache whose directory for the metadata cannot be made says `DirCreate`, the error for the directory of a target": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a metadata file is written where a link at its place leads": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "let done = io.write_out(&outpath, data, Ghost(k), Ghost(outdir_canonical), Ghost(filename@));"
+   ]
+  ]
+ },
+ "the links of a target's directory cannot be followed, and the error is the one for the caller's directory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the caller's directory cannot be found, and the error is the one for a target's directory": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/repository.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "a temporary file cannot be made, and a copy says that its directory cannot be": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/cache.rs",
+    "match r {"
+   ]
+  ]
+ },
+ "the stored timestamp cannot be written in canonical form, and the new one is said not to verify": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data), Ghost(unverified(err, Body::Timestamp(old_timestamp@.signed))), Error::VerifyMetadata));"
+   ]
+  ]
+ },
+ "the new snapshot cannot be written in canonical form, and the error is the one for the stored one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/load.rs",
+    "return Err(io.refuse(Ghost(want), Ghost(data@), Ghost(why), said));"
+   ]
+  ]
+ },
+ "the names of the roles leave out one that is delegated to and was not loaded": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/tuf/schema/mod.rs",
+    "forall|j: int| 0 <= j < i ==> has_role(roles@, from, (#[trigger] n.roles()[j]).name),"
+   ],
+   [
+    "ports/tuf/schema/mod.rs",
+    "proof { assert(n.roles()[i as int] == delegations.roles@[i as int]@); assert(roles@[v.len() as int]@ == n.roles()[i as int].name); }"
+   ]
+  ]
+ },
+ "a use of the API that no definition of the claim names": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/tuf/client.rs",
+    "match op {"
+   ],
+   [
+    "ports/tuf/published.rs",
+    "match op { Op::Restart => 0, Op::Load(_) => 1, Op::Read(_) => 2, Op::Open(_) => 3, Op::Next(_) => 4, Op::Save(_, _, _) => 5, Op::Cache(_, _, _, _) => 6, Op::CacheMetadata(_, _) => 7 }"
+   ]
+  ]
+ }
+}

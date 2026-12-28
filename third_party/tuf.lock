@@ -1,0 +1,4 @@
+url=https://github.com/awslabs/tough.git
+commit=a2728e8596b9498acbd8cfe0ad7bceefc717eccf
+describe=tough-v0.24.1-1
+crate=tough

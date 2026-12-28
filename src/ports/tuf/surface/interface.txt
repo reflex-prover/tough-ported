@@ -1,0 +1,166 @@
+# Everything of this case that a program can call, and where the claim's file says what it gives: see scripts/tuf/interface_lint.py.
+
+# The contracts themselves (contracts.rs)
+ports/tuf/contracts.rs | target_name | contract
+ports/tuf/contracts.rs | load | contract
+ports/tuf/contracts.rs | read_target | contract
+ports/tuf/contracts.rs | next_part | contract
+ports/tuf/contracts.rs | whole_target | contract
+ports/tuf/contracts.rs | save_target | contract
+ports/tuf/contracts.rs | cache | contract
+ports/tuf/contracts.rs | cache_metadata | contract
+ports/tuf/contracts.rs | table_of | contract
+ports/tuf/contracts.rs | table_read | contract
+ports/tuf/contracts.rs | name_forms | contract
+ports/tuf/contracts.rs | find_target | contract
+ports/tuf/contracts.rs | names_in | contract
+ports/tuf/contracts.rs | rightly_listed | contract
+ports/tuf/contracts.rs | first_date | contract
+ports/tuf/contracts.rs | keys_for | contract
+ports/tuf/contracts.rs | prefix_text | contract
+ports/tuf/contracts.rs | holds_to_dates | contract
+ports/tuf/contracts.rs | id_for | contract
+ports/tuf/contracts.rs | ids_checked | contract
+ports/tuf/contracts.rs | read_root | contract
+ports/tuf/contracts.rs | read_targets | contract
+ports/tuf/contracts.rs | signed_by_root | contract
+ports/tuf/contracts.rs | signed_by_delegation | contract
+ports/tuf/contracts.rs | claim | contract
+ports/tuf/contracts.rs | table_without | contract
+ports/tuf/contracts.rs | table_entries | contract
+
+# Stated by a function of contracts.rs, which calls it
+ports/tuf/cache.rs | Repository::cache | cache
+ports/tuf/cache.rs | Repository::cache_metadata | cache_metadata
+ports/tuf/exec_bridge.rs | theorem_exec_tuf | claim
+ports/tuf/load.rs | ExpirationEnforcement::is_safe | holds_to_dates
+ports/tuf/map.rs | VecMap::new | table_of
+ports/tuf/map.rs | VecMap::len | table_read
+ports/tuf/map.rs | VecMap::entry | table_entries
+ports/tuf/map.rs | VecMap::get | table_read
+ports/tuf/map.rs | VecMap::contains_key | table_read
+ports/tuf/map.rs | VecMap::insert | table_of
+ports/tuf/map.rs | VecMap::remove | table_without
+ports/tuf/repository.rs | TargetStream::next | next_part
+ports/tuf/repository.rs | TargetStream::into_vec | whole_target
+ports/tuf/repository.rs | Repository::load | load
+ports/tuf/repository.rs | Repository::read_target | read_target
+ports/tuf/repository.rs | Repository::save_target | save_target
+ports/tuf/schema/mod.rs | Root::keys | keys_for
+ports/tuf/schema/mod.rs | TargetName::raw | name_forms
+ports/tuf/schema/mod.rs | TargetName::resolved | name_forms
+ports/tuf/schema/mod.rs | PathHashPrefix::value | prefix_text
+ports/tuf/schema/mod.rs | Targets::find_target | find_target
+ports/tuf/schema/mod.rs | Targets::target_names | names_in
+ports/tuf/schema/mod.rs | Targets::role_names | names_in
+ports/tuf/schema/mod.rs | Targets::validate | rightly_listed
+ports/tuf/schema/mod.rs | Targets::earliest_expiration | first_date
+ports/tuf/schema/de.rs | Key::key_id | id_for
+ports/tuf/schema/de.rs | deserialize_keys | ids_checked
+ports/tuf/schema/de.rs | root_from_slice | read_root
+ports/tuf/schema/de.rs | targets_from_slice | read_targets
+ports/tuf/schema/verify.rs | Root::verify_role | signed_by_root
+ports/tuf/schema/verify.rs | Delegations::verify_role | signed_by_delegation
+ports/tuf/target_name.rs | TargetName::new | target_name
+
+# The port's own: a program has no use for these
+ports/tuf/client.rs | Session::new | inner
+ports/tuf/client.rs | Session::step | inner
+ports/tuf/client.rs | run | inner
+ports/tuf/coupling.rs | Io::new | inner
+ports/tuf/coupling.rs | Io::record | inner
+ports/tuf/coupling.rs | Io::fetch | inner
+ports/tuf/coupling.rs | Io::next | inner
+ports/tuf/coupling.rs | Io::stop | inner
+ports/tuf/coupling.rs | Io::now | inner
+ports/tuf/coupling.rs | Io::refuse | inner
+ports/tuf/coupling.rs | Io::store_other | inner
+ports/tuf/coupling.rs | Io::store | inner
+ports/tuf/coupling.rs | Io::unstore | inner
+ports/tuf/coupling.rs | Io::answer | inner
+ports/tuf/coupling.rs | Io::persist | inner
+ports/tuf/coupling.rs | Io::write_out | inner
+ports/tuf/datastore.rs | Io::bytes | inner
+ports/tuf/datastore.rs | Io::system_time | inner
+ports/tuf/datastore.rs | Io::create_root | inner
+ports/tuf/datastore.rs | Io::create_timestamp | inner
+ports/tuf/datastore.rs | Io::create_snapshot | inner
+ports/tuf/datastore.rs | Io::create_targets | inner
+ports/tuf/datastore.rs | Io::remove_timestamp | inner
+ports/tuf/datastore.rs | Io::remove_snapshot | inner
+ports/tuf/delegations.rs | is_reserved | inner
+ports/tuf/delegations.rs | load_targets | inner
+ports/tuf/io.rs | TransportStream::poll_next | inner
+ports/tuf/io.rs | TransportStream::into_vec | inner
+ports/tuf/io.rs | TransportStream::into_temp | inner
+ports/tuf/io.rs | append | inner
+ports/tuf/io.rs | fetch_max_size | inner
+ports/tuf/io.rs | fetch_sha256 | inner
+ports/tuf/load.rs | check_expired | inner
+ports/tuf/load.rs | load_root | inner
+ports/tuf/load.rs | load_timestamp | inner
+ports/tuf/load.rs | to_owned | inner
+ports/tuf/load.rs | fetch_listed | inner
+ports/tuf/load.rs | load_snapshot | inner
+ports/tuf/map.rs | Same::same | inner
+ports/tuf/map.rs | same_bytes | inner
+ports/tuf/map.rs | VecSet::new | inner
+ports/tuf/map.rs | VecSet::contains | inner
+ports/tuf/map.rs | VecSet::insert | inner
+ports/tuf/map.rs | VecSet::remove | inner
+ports/tuf/schema/verify.rs | Role::role_type | inner
+ports/tuf/schema/verify.rs | Role::expires | inner
+ports/tuf/schema/verify.rs | Role::canonical_form | inner
+ports/tuf/text.rs | same_str | inner
+ports/tuf/text.rs | starts_with | inner
+ports/tuf/text.rs | first_is_slash | inner
+ports/tuf/text.rs | drop_slash | inner
+ports/tuf/text.rs | concat | inner
+ports/tuf/text.rs | file_name | inner
+ports/tuf/text.rs | insert_digest | inner
+ports/tuf/text.rs | digit_char | inner
+ports/tuf/text.rs | to_decimal | inner
+
+# Traits, and what has them
+ports/tuf/contracts.rs | trait Platform | trait
+ports/tuf/contracts.rs | impl Host for AsHost<Q> | impl
+ports/tuf/contracts.rs | impl Platform for AsPlatform<H> | impl
+ports/tuf/contracts.rs | impl View for Octets | impl
+ports/tuf/contracts.rs | impl View for Names | impl
+ports/tuf/contracts.rs | impl View for Flow | impl
+ports/tuf/contracts.rs | impl Platform for Small | impl
+ports/tuf/delegations.rs | impl View for Fresh | impl
+ports/tuf/host.rs | trait Host | trait
+ports/tuf/map.rs | trait Same | trait
+ports/tuf/map.rs | impl Same for String | impl
+ports/tuf/map.rs | impl Same for Vec<u8> | impl
+ports/tuf/map.rs | impl Same for u64 | impl
+ports/tuf/map.rs | impl View for VecMap<K, V> | impl
+ports/tuf/map.rs | impl View for VecSet | impl
+ports/tuf/schema/mod.rs | impl View for RoleType | impl
+ports/tuf/schema/mod.rs | impl Same for RoleType | impl
+ports/tuf/schema/mod.rs | impl View for Signature | impl
+ports/tuf/schema/mod.rs | impl View for Signed<T> | impl
+ports/tuf/schema/mod.rs | impl View for Key | impl
+ports/tuf/schema/mod.rs | impl View for RoleKeys | impl
+ports/tuf/schema/mod.rs | impl View for Root | impl
+ports/tuf/schema/mod.rs | impl View for Metafile | impl
+ports/tuf/schema/mod.rs | impl View for Snapshot | impl
+ports/tuf/schema/mod.rs | impl View for TimestampRole | impl
+ports/tuf/schema/mod.rs | impl View for TargetName | impl
+ports/tuf/schema/mod.rs | impl Same for TargetName | impl
+ports/tuf/schema/mod.rs | impl View for Target | impl
+ports/tuf/schema/mod.rs | impl View for Targets | impl
+ports/tuf/schema/mod.rs | impl View for Delegations | impl
+ports/tuf/schema/mod.rs | impl View for DelegatedRole | impl
+ports/tuf/schema/mod.rs | impl View for PathSet | impl
+ports/tuf/schema/verify.rs | trait Role | trait
+ports/tuf/schema/verify.rs | impl Role for Root | impl
+ports/tuf/schema/verify.rs | impl Role for TimestampRole | impl
+ports/tuf/schema/verify.rs | impl Role for Snapshot | impl
+ports/tuf/schema/verify.rs | impl Role for Targets | impl
+protocol/Tuf/client.rs | impl LogProtocol for P | impl
+protocol/Tuf/client.rs | impl LocalInv for P | impl
+protocol/Tuf/dist.rs | impl ComposeProtocol for P | impl
+protocol/Tuf/dist.rs | impl RunProtocol for P | impl
+protocol/Tuf/dist.rs | impl ExecBridge<P> for Wire | impl

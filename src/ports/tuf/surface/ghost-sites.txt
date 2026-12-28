@@ -1,0 +1,2 @@
+      1 src/ports/tuf/coupling.rs:GLog::<P>::new_from
+      1 src/ports/tuf/exec_bridge.rs:GLog::<P>::new_from

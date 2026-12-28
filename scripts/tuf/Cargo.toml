@@ -1,0 +1,37 @@
+[package]
+name = "tuf-reflex-diff"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "diff"
+path = "diff.rs"
+
+[[bin]]
+name = "recovery"
+path = "recovery.rs"
+
+[profile.dev]
+debug = 0
+opt-level = 1
+
+[dependencies]
+tough = { path = "../../third_party/tuf/tough", default-features = false }
+async-trait = "0.1"
+aws-lc-rs = "1"
+futures = "0.3"
+globset = "0.4"
+hex = "0.4"
+libc = "0.2"
+olpc-cjson = { path = "../../third_party/tuf/olpc-cjson" }
+jiff = { version = "0.2", features = ["serde"] }
+percent-encoding = "2"
+serde = "1"
+serde_json = { version = "1", features = ["raw_value"] }
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "macros"] }
+typed-path = "0.9"
+url = "2"

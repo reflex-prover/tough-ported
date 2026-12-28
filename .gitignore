@@ -1,0 +1,5 @@
+# tough reference checkout (scripts/fetch_tuf.sh)
+third_party/tuf/
+# cargo output of the differential test and the recovery witnesses
+scripts/tuf/target/
+__pycache__/

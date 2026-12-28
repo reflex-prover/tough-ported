@@ -1,0 +1,41 @@
+# tough: property map
+
+**Shape.** Several nodes: yes, two (the client; everything on the other side of the wire). Interleaving: no (each effect is recorded in one
+segment around its host call, and what a loaded repository does concurrently shares only the clock file, under a lock). Restart: yes (every load
+reads back the datastore that an earlier one wrote).
+
+`theorem_exec_tuf` in [exec_bridge.rs](../../../src/ports/tuf/exec_bridge.rs) ensures `result` for any program that uses the port, on any
+host: there is a behavior `b` of the system that is `safe`, that took in exactly what the host heard (the files, the parts of files that were cut off, the
+failures and the readings of the clock), did exactly the actions that the port recorded, handed out exactly what the port handed out, and ends with
+the trusted state that the datastore holds; and every call was answered truly (`told`). `claim` in
+[contracts.rs](../../../src/ports/tuf/contracts.rs) says it again with T1 to T6 written out.
+
+| # | Clause (the row's Property) | Source | Conjunct of `safe` | Status |
+|---:|---|---|---|---|
+| T1 | Each trusted root N+1 is signed by thresholds of both root N and root N+1 | §5.3.4, §5.3.5 | `t1`: every trusted root ends a chain of successors (`succeeds`) that begins with a shipped root or with the one the datastore held (`root_known`); a threshold is one of different keys, each under the key ID that is calculated from it (`own_ids`; `by_keys`, stated by `counts_keys` in `claim`); each change of the trusted root is one step of such a chain or goes to a shipped root that is not older (`root_step`); a cycle goes past the root only after it asked for the next one and heard that it is not available (`none_newer`) | proved |
+| T2a | The version of the trusted root never decreases | §5.3.5 | `t2`, first part: for any two moments of the run, restarts included | proved |
+| T2b | The versions of timestamp, snapshot, targets and delegated roles never decrease | §5.4.3, §5.5.5 | `t2`: from any moment to any later one (`not_older`: its own version and every version it lists; nothing listed goes missing), while the trusted root asks the same of the role and the file was not deleted; a file is deleted only when keys were rotated (`rotation`, §5.3.11). A timestamp of the same version is taken (`source: code`; §5.4.3.1 would discard it) | proved with these two conditions |
+| T2c | The same when the trusted root changed the role in another way than §5.3.11 describes, such as its threshold alone | | | not proved: a stored file that no longer meets the threshold does not count (`source: code`) |
+| T3 | Metadata is trusted only while unexpired | §5.3.10, §5.4.4, §5.5.6, §5.6.5 | `t3`: everything a cycle holds expires after its start time; that time is a reading of the clock (`clock_read`: of this run, or the one the datastore kept) and never goes back; a target is opened, to be read, saved or cached, only while everything the client relies on is unexpired, at a reading made after every earlier target was opened (`own_reading`). Except in cycles for which the application turned the check off. The contracts of `load`, `read_target` and `save_target` say that the reading is one of the same call ([contracts.rs](../../../src/ports/tuf/contracts.rs)) | proved |
+| T4a | Timestamp, snapshot and targets agree on versions and hashes | §5.5.2, §5.5.4, §5.6.2, §5.6.4 | `t4`: each file is what the file above it lists (`as_listed`), delegated roles included, and is signed as required | proved, for SHA-256 and where a hash is listed |
+| T4b | They agree on lengths | §5.5.1, §5.6.1 | `as_listed` | proved as an upper bound. Equality is not proved: neither TUF nor tough asks for it |
+| T5 | A target is returned only if it matches the first matching role in pre-order delegation search, honouring terminating delegations, with thresholds over distinct key IDs that the delegator trusts | §4.3, §4.5, §5.3.4, §5.6.7, §5.7.3 | `t5`: `target_found`, for a target that was read or saved: `first_match` names the way through the tree, and `passed` why each earlier delegation was not the answer; `grown` and `t4` say that each role on the way was signed as its delegator requires (`vouchers` counts key IDs once, and the ID of every key was checked: §4.3, `own_ids`, `targets_of`). It was asked for, and is saved, under the name that TUF gives it (`with_digest`, §5.7.3). "Not there" is said only if the search does not find it, and a role is left out of the tree only as `whole` says | proved |
+| T6 | Bytes cached as trusted passed verification | §5, tough's API | `t6`: a copied metadata file has the bytes verified for it in a cycle that satisfies T1, T3 and T4 (`copy_ok`), and that of a delegated role the bytes of the very document that hangs in the tree (`hangs_as`); a targets file goes into the datastore only once it is accepted (`may_keep`); a cached target satisfies T5; `cache` says `Ok` only if every file went out, each to the directory the caller named for it (`told`), it saved only targets that were asked for (`target_asked`), and the older roots are one chain (`one_chain`), no write failed, and no root or top-level metadata file was written over in the same call (`stays` in [contracts.rs](../../../src/ports/tuf/contracts.rs)) | proved |
+
+Clauses with `source: code`: that the clock never goes back and that the dates are looked at again when a target is opened (T3); that the update of the root is over only when there is no newer one, and not at the limit on updates, where TUF goes on (T1, `none_newer`; K3), the comparison
+of key lists in order and the timestamp of the same version (T2b), T2c, cycles that accept expired metadata (T3), the cleaning of target names and that every delegated role that the
+snapshot lists is there and in order, or there is no repository (T5, `whole`, `loaded_ok`; K4), and the way older roots are vouched for (T6).
+
+## From the model to the port
+
+| What the port did | Compared with | Where |
+|---|---|---|
+| What came in: files, cut-off files, failed downloads, readings of the clock | `inputs_in(b.last().acts)`: each one used, or refused for a reason (`accounted`) | `result`; the record is made where the last part of a download arrives, where it fails or is broken off, and where the clock is read (`Io::next`, `fetch`, `stop`, `now`) |
+| What the host gave | The same record: every file, failure and reading, in order, and no other | `result`: `heard`, a ghost value of the host that only `fetch`, `next`, `stop` and `now` extend |
+| What it asked for, and how far it read | `Ask`, and the limit on the file | The host is asked for a file only while the log says so (`may_ask`), once for each `Ask` (`requests`), and for the next part only of the answer to the `Ask` that waits, while the file is within its limit (`may_take`) |
+| In which order a call works | One thing after the other: what was asked for comes in or is given up before anything else, the first failure is the end, and a cache writes the targets, then the metadata, then the roots | `in_turn`, `done_in_turn` in [given.rs](../../../src/ports/tuf/given.rs); `told`, and the contracts of the public functions |
+| What it gave the caller or wrote to the caller's directories | `msgs(b.last().out)` | `result`; `told` ties each call's return value to it, and `read_right` spells it out for `read_target` |
+| What it did write there | `puts_in(b.last().acts)`: the file of each `Save` and `Copied`, once, and of each `Torn` a part, if anything | `result`: `written`, a ghost value of the host that only `persist` and `write_file` extend |
+| What the datastore holds | The trusted state of `b.last()` | `on_disk` |
+| Which file may be written when, and where | The host is asked for a write only while the log allows exactly that change | `may_store`, `may_save`, `may_copy` in [host.rs](../../../src/ports/tuf/host.rs) |
+| Which error it gave | The client's last action in that call, a call to its own machine that may fail (`blames`) and that this call needs (`about_machine`), or what is wrong with the place of a file of this call (`misplaced`). Where several errors are about one kind of call, how far the client had come (`timed`) | `told`, and the contract of each public function; [published.rs](../../../src/ports/tuf/published.rs) lists what each kind of error says (`means`) |
